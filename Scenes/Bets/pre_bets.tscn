@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://ddy75hjvdsaqh"]
+
+[ext_resource type="Script" uid="uid://bfswq08spm5g0" path="res://Scenes/Bets/pre_bets.gd" id="1_nk3fw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yjy7r"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.9411765)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="Theme" id="Theme_vssvk"]
+default_font_size = 34
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dfara"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vssvk"]
+bg_color = Color(0.15, 0.15, 0.15, 0.5882353)
+
+[sub_resource type="Theme" id="Theme_mlh5q"]
+default_font_size = 42
+VBoxContainer/constants/separation = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_elwj7"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 20
+border_width_top = 10
+border_width_right = 20
+border_width_bottom = 10
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j6jrr"]
+
+[sub_resource type="Theme" id="Theme_lycyc"]
+default_font_size = 20
+
+[node name="PreBets" type="Control" unique_id=1335302474]
+layout_mode = 3
+anchor_left = 0.15
+anchor_top = 0.15
+anchor_right = 0.85
+anchor_bottom = 0.85
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nk3fw")
+
+[node name="Panel" type="Panel" parent="." unique_id=957716532]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yjy7r")
+
+[node name="Box" type="VBoxContainer" parent="." unique_id=679553226]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Top" type="HBoxContainer" parent="Box" unique_id=1910585616]
+layout_mode = 2
+
+[node name="Info" type="Button" parent="Box/Top" unique_id=2144601946]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_vssvk")
+text = "Pre-Bets"
+alignment = 0
+
+[node name="Button" type="Button" parent="Box/Top" unique_id=1553461296]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
+theme = SubResource("Theme_vssvk")
+text = "Close"
+
+[node name="HSeparator" type="HSeparator" parent="Box" unique_id=46796275]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dfara")
+
+[node name="Bets" type="TabContainer" parent="Box" unique_id=1740269398]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_vssvk")
+theme_override_styles/panel = SubResource("StyleBoxFlat_vssvk")
+current_tab = 0
+
+[node name="AddBet" type="ItemList" parent="Box/Bets" unique_id=1233360469]
+layout_mode = 2
+theme = SubResource("Theme_mlh5q")
+theme_override_styles/panel = SubResource("StyleBoxFlat_elwj7")
+allow_reselect = true
+allow_search = false
+item_count = 3
+icon_mode = 0
+item_0/text = "Place"
+item_0/selectable = false
+item_1/text = "Loss"
+item_1/selectable = false
+item_2/text = "Sportsman"
+metadata/_tab_index = 0
+
+[node name="Info" type="Panel" parent="." unique_id=187545410]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yjy7r")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Info" unique_id=395593085]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+theme = SubResource("Theme_vssvk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Info/ScrollContainer" unique_id=1057314829]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Info/ScrollContainer/VBoxContainer" unique_id=999277277]
+layout_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="Info/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1825082729]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_j6jrr")
+
+[node name="Close" type="Button" parent="Info/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1503664078]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+theme = SubResource("Theme_vssvk")
+text = "Close"
+
+[node name="Label" type="Label" parent="Info/ScrollContainer/VBoxContainer" unique_id=728636754]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+theme = SubResource("Theme_lycyc")
+text = "Place -
+
+ Bet on who will place first.
+
+ Right: 1.5x if self, else 3.0x
+ Wrong: 0.5x
+
+
+Loss -
+
+ Bet on who will place last.
+
+ Right: 1.0x if self, else 5.0x
+ Wrong: 0.5x
+
+Sportsman -
+
+ The investment decreases over time while you are in first place, but only pays out if you finish in first place.
+
+ End first: 10.0x remaining
+ Else: 0.0x"
+autowrap_mode = 3
+
+[connection signal="pressed" from="Box/Top/Info" to="." method="_on_info_pressed"]
+[connection signal="pressed" from="Box/Top/Button" to="." method="close_bets"]
+[connection signal="item_clicked" from="Box/Bets/AddBet" to="." method="_on_add_bet_clicked"]
+[connection signal="pressed" from="Info/ScrollContainer/VBoxContainer/HBoxContainer/Close" to="." method="_on_close_pressed"]

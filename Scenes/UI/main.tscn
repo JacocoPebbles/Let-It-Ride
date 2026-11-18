@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://cdgj0mwxbr84t"]
+
+[ext_resource type="Script" uid="uid://btxjvwuftxoul" path="res://Scenes/UI/main.gd" id="1_37xw0"]
+[ext_resource type="PackedScene" uid="uid://tnc4ik2ctcl8" path="res://Scenes/UI/car_select.tscn" id="2_ereyx"]
+[ext_resource type="PackedScene" uid="uid://b23p2bt0fwjuw" path="res://Scenes/UI/placements.tscn" id="2_tvx3w"]
+[ext_resource type="PackedScene" uid="uid://dfb821ojbrmrk" path="res://Scenes/UI/title_screen.tscn" id="2_wjop8"]
+[ext_resource type="PackedScene" uid="uid://css7sxw1qiawj" path="res://Shaders/shaders.tscn" id="3_ereyx"]
+[ext_resource type="PackedScene" uid="uid://4yqspxsas42m" path="res://Scenes/UI/track_select.tscn" id="4_40bib"]
+[ext_resource type="PackedScene" uid="uid://bkc3hqh2me6x5" path="res://Scenes/UI/options.tscn" id="5_o0om2"]
+[ext_resource type="PackedScene" uid="uid://ptdwydimtjrt" path="res://Other/item_dists.tscn" id="7_4jq3l"]
+[ext_resource type="PackedScene" uid="uid://dytivwnjnyend" path="res://Scenes/Bets/bet_manager.tscn" id="8_ayamy"]
+[ext_resource type="PackedScene" uid="uid://c2p8d7owp7mmi" path="res://Scenes/Shop/shop_manager.tscn" id="9_7dvw4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dfara"]
+font_size = 172
+outline_size = 40
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Node3D" unique_id=1894567863 groups=["Main"]]
+script = ExtResource("1_37xw0")
+
+[node name="Racers" type="Node3D" parent="." unique_id=490544106]
+
+[node name="Items" type="Node3D" parent="." unique_id=964700358]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=928684509]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="Screens" type="GridContainer" parent="." unique_id=1842646010]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="Countdown" type="Label" parent="." unique_id=815969513]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_dfara")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="Countdown" unique_id=1802564778]
+wait_time = 3.0
+one_shot = true
+
+[node name="PositionTimer" type="Timer" parent="." unique_id=959944915]
+wait_time = 0.25
+
+[node name="Placements" parent="." unique_id=2006733632 instance=ExtResource("2_tvx3w")]
+visible = false
+
+[node name="Tabs" type="TabContainer" parent="." unique_id=1825817789]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+current_tab = 0
+
+[node name="TitleScreen" parent="Tabs" unique_id=1261877941 instance=ExtResource("2_wjop8")]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="CarSelect" parent="Tabs" unique_id=503467618 instance=ExtResource("2_ereyx")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="TrackSelect" parent="Tabs" unique_id=1035160871 instance=ExtResource("4_40bib")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Options" parent="Tabs" unique_id=1979815671 instance=ExtResource("5_o0om2")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="ItemDists" parent="Tabs" unique_id=1712552502 instance=ExtResource("7_4jq3l")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="BetManager" parent="." unique_id=786877266 instance=ExtResource("8_ayamy")]
+visible = false
+
+[node name="ShopManager" parent="." unique_id=1638038685 instance=ExtResource("9_7dvw4")]
+visible = false
+
+[node name="Pause" type="Control" parent="." unique_id=725141002]
+visible = false
+layout_mode = 3
+anchor_left = 0.02
+anchor_top = 0.02
+anchor_right = 0.25
+anchor_bottom = 0.2
+
+[node name="Exit" type="Button" parent="Pause" unique_id=2052688853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "Exit?"
+
+[node name="Shaders" parent="." unique_id=1400124471 instance=ExtResource("3_ereyx")]
+
+[node name="StartSounds" type="AudioStreamPlayer3D" parent="." unique_id=496989839]
+attenuation_model = 3
+volume_db = -10.0
+
+[node name="RaceTimer" type="Timer" parent="." unique_id=183346568]
+wait_time = 20.0
+one_shot = true
+
+[connection signal="finish" from="." to="BetManager" method="race_end"]
+[connection signal="timeout" from="Countdown/Timer" to="." method="_on_countdown_timeout"]
+[connection signal="timeout" from="PositionTimer" to="." method="_on_position_timer_timeout"]
+[connection signal="start" from="BetManager" to="." method="start_race"]
+[connection signal="shop_end" from="ShopManager" to="." method="restart_race"]
+[connection signal="pressed" from="Pause/Exit" to="." method="_on_exit_pressed"]

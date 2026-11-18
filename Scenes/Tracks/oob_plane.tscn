@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bin58bsjufik3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j6jrr"]
+albedo_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tfxum"]
+material = SubResource("StandardMaterial3D_j6jrr")
+size = Vector2(550, 550)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tfxum"]
+points = PackedVector3Array(-200, 0, -200, -200, 0, 200, 200, 0, -200, 200, 0, 200)
+
+[node name="OOBPlane" type="StaticBody3D" unique_id=1136813569]
+collision_layer = 64
+collision_mask = 0
+
+[node name="Plane" type="MeshInstance3D" parent="." unique_id=1067859181]
+mesh = SubResource("PlaneMesh_tfxum")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=780750334]
+shape = SubResource("ConvexPolygonShape3D_tfxum")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=1317852238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+height = 0.2
+vertices = PackedVector3Array(225, 0, 225, 225, 0, -225, -225, 0, -225, -225, 0, 225)
+avoidance_layers = 2
+
+[node name="NavigationObstacle3D2" type="NavigationObstacle3D" parent="." unique_id=228606997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+height = 20.0
+vertices = PackedVector3Array(30, 0, 120, 30, 0, -130, -60, 0, -130, -60, 0, 120)
+affect_navigation_mesh = true
+carve_navigation_mesh = true

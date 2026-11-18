@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bjgiyb402uc8p"]
+
+[ext_resource type="Script" uid="uid://b8e4q88oq757e" path="res://Scenes/Shop/shop.gd" id="1_78vcx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpowt"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.9411765)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="Theme" id="Theme_8dak6"]
+default_font_size = 34
+
+[sub_resource type="Theme" id="Theme_w8bjl"]
+default_font_size = 34
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dfara"]
+bg_color = Color(0.2, 0.2, 0.2, 0.39215687)
+
+[node name="Shop" type="Control" unique_id=58062662]
+layout_mode = 3
+anchor_left = 0.15
+anchor_top = 0.15
+anchor_right = 0.85
+anchor_bottom = 0.85
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_78vcx")
+
+[node name="Panel" type="Panel" parent="." unique_id=2091945170]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cpowt")
+
+[node name="Top" type="VBoxContainer" parent="." unique_id=1102463746]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+
+[node name="Top" type="HBoxContainer" parent="Top" unique_id=558672195]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Money" type="Label" parent="Top/Top" unique_id=821326275]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = SubResource("Theme_8dak6")
+text = "0"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Top/Top" unique_id=1521567585]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 2.0
+theme = SubResource("Theme_8dak6")
+text = "Shop"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Top/Top" unique_id=109040898]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme = SubResource("Theme_w8bjl")
+text = "Exit"
+
+[node name="Panel" type="Panel" parent="Top" unique_id=1026768140]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 6.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dfara")
+
+[node name="Scroll" type="ScrollContainer" parent="Top/Panel" unique_id=430080270]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Items" type="GridContainer" parent="Top/Panel/Scroll" unique_id=1951444403]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.5
+columns = 3
+
+[connection signal="pressed" from="Top/Top/Button" to="." method="_on_button_pressed"]

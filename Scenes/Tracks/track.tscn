@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://bsfidj1s8klxs"]
+
+[ext_resource type="Script" uid="uid://cpu3fw8wevgmk" path="res://Scenes/Tracks/track.gd" id="1_i13gg"]
+[ext_resource type="CompressedTexture3D" uid="uid://daaj65pvhiean" path="res://Scenes/Tracks/track_1.ParticleCollision_data.exr" id="2_ukaqf"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_c66cu"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_8uh7m"]
+sky_material = SubResource("ProceduralSkyMaterial_c66cu")
+
+[sub_resource type="Environment" id="Environment_i13gg"]
+background_mode = 2
+sky = SubResource("Sky_8uh7m")
+glow_enabled = true
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_ukaqf"]
+sample_partition_type = 2
+geometry_collision_mask = 4294901761
+agent_height = 2.0
+agent_radius = 0.0
+agent_max_climb = 0.5
+edge_max_error = 1.5
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_4fqvq"]
+sample_partition_type = 2
+geometry_collision_mask = 4294901768
+agent_height = 2.0
+agent_radius = 0.75
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_gdvg2"]
+geometry_collision_mask = 4294901776
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_grdl6"]
+geometry_collision_mask = 4294901792
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_i13gg"]
+geometry_collision_mask = 4294901824
+
+[node name="Track" type="Node3D" unique_id=2087866079 groups=["Track"]]
+script = ExtResource("1_i13gg")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=693205944]
+environment = SubResource("Environment_i13gg")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=828182733]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Paths" type="Node3D" parent="." unique_id=783749530]
+
+[node name="Links" type="Node3D" parent="." unique_id=636440227]
+
+[node name="Track" type="NavigationRegion3D" parent="." unique_id=1595095249]
+navigation_mesh = SubResource("NavigationMesh_ukaqf")
+enabled = false
+use_edge_connections = false
+travel_cost = 2.0
+
+[node name="Boosts" type="NavigationRegion3D" parent="." unique_id=474317833]
+navigation_mesh = SubResource("NavigationMesh_4fqvq")
+enabled = false
+use_edge_connections = false
+travel_cost = 0.0
+
+[node name="InOffroad" type="NavigationRegion3D" parent="." unique_id=1954028437]
+navigation_mesh = SubResource("NavigationMesh_gdvg2")
+enabled = false
+use_edge_connections = false
+enter_cost = 1.0
+travel_cost = 5.0
+
+[node name="OutOffroad" type="NavigationRegion3D" parent="." unique_id=1776703992]
+navigation_mesh = SubResource("NavigationMesh_grdl6")
+enabled = false
+use_edge_connections = false
+enter_cost = 3.0
+travel_cost = 10.0
+
+[node name="OOB" type="NavigationRegion3D" parent="." unique_id=1828770983]
+navigation_mesh = SubResource("NavigationMesh_i13gg")
+enabled = false
+use_edge_connections = false
+navigation_layers = 2
+travel_cost = 30.0
+
+[node name="Checkpoints" type="Node3D" parent="." unique_id=835010972]
+
+[node name="Terrain" type="Node3D" parent="." unique_id=2001718994]
+
+[node name="Starts" type="Node3D" parent="." unique_id=1491413732]
+
+[node name="PreviewPos" type="Node3D" parent="." unique_id=1235718817]
+
+[node name="ItemSpawners" type="Node3D" parent="." unique_id=766025388]
+
+[node name="ParticleCollision" type="GPUParticlesCollisionSDF3D" parent="." unique_id=841189597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+cull_mask = 4294967294
+size = Vector3(400, 0.8, 400)
+resolution = 4
+thickness = 0.5
+texture = ExtResource("2_ukaqf")
+
+[node name="EndCam" type="Node3D" parent="." unique_id=2133569767]

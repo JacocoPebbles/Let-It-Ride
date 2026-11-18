@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dnxcvydltyywb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dfara"]
+font_size = 48
+
+[node name="Spectator" type="Control" unique_id=747893433]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1759354069]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="HBox" type="HBoxContainer" parent="VBox" unique_id=171480086]
+layout_mode = 2
+alignment = 1
+
+[node name="Left" type="Button" parent="VBox/HBox" unique_id=805258619]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 84
+text = "←"
+
+[node name="Name" type="Label" parent="VBox/HBox" unique_id=1135533328]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 8.0
+label_settings = SubResource("LabelSettings_dfara")
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Right" type="Button" parent="VBox/HBox" unique_id=1899673062]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 84
+text = "→"

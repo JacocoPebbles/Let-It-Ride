@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://c6fe74jpp0xvc"]
+
+[ext_resource type="Script" uid="uid://d2jysce2yh1b8" path="res://Scenes/Bets/challenges.gd" id="1_wfkf6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b63sn"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5, 0.5, 0.5, 0.11764706)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ahcb4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xbek7"]
+
+[sub_resource type="Theme" id="Theme_ph6i6"]
+default_font_size = 24
+VBoxContainer/constants/separation = 12
+
+[sub_resource type="Theme" id="Theme_2fqqu"]
+default_font_size = 24
+VBoxContainer/constants/separation = 12
+
+[node name="Challenges" type="FoldableContainer" unique_id=1316144011]
+anchors_preset = -1
+anchor_top = 0.6
+anchor_right = 0.35
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(-164, -81)
+title = "Challenge"
+script = ExtResource("1_wfkf6")
+
+[node name="Challenges" type="Panel" parent="." unique_id=78306230]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_b63sn")
+
+[node name="Container" type="HBoxContainer" parent="Challenges" unique_id=727036887]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="VSeparator2" type="VSeparator" parent="Challenges/Container" unique_id=1196246263]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ahcb4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Challenges/Container" unique_id=536585112]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Challenges/Container/VBoxContainer" unique_id=426001635]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_xbek7")
+
+[node name="Task" type="Label" parent="Challenges/Container/VBoxContainer" unique_id=693231738]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_ph6i6")
+text = "HIT someone"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Reward" type="Label" parent="Challenges/Container/VBoxContainer" unique_id=1244355462]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_ph6i6")
+text = "$59 footlong"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Challenges/Container/VBoxContainer" unique_id=1801332891]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="TimeBar" type="ProgressBar" parent="Challenges/Container/VBoxContainer/HBoxContainer" unique_id=731736219]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+show_percentage = false
+
+[node name="VSeparator2" type="VSeparator" parent="Challenges/Container/VBoxContainer/HBoxContainer" unique_id=231583842]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ahcb4")
+
+[node name="Time" type="Label" parent="Challenges/Container/VBoxContainer/HBoxContainer" unique_id=293277099]
+layout_mode = 2
+size_flags_vertical = 1
+theme = SubResource("Theme_2fqqu")
+text = "0.0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="Challenges/Container/VBoxContainer" unique_id=384190507]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_xbek7")
+
+[node name="VSeparator" type="VSeparator" parent="Challenges/Container" unique_id=1636394634]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ahcb4")
+
+[node name="Timer" type="Timer" parent="." unique_id=76524737]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://4yqspxsas42m"]
+
+[ext_resource type="Script" uid="uid://cxlkvdu886asw" path="res://Scenes/UI/track_select.gd" id="1_ws1dx"]
+[ext_resource type="FontFile" uid="uid://b01wl8mfoamr7" path="res://Fonts/public-pixel-font/PublicPixel-rv0pA.ttf" id="2_j6fd0"]
+
+[sub_resource type="World3D" id="World3D_ws1dx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dfara"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dfara"]
+font = ExtResource("2_j6fd0")
+font_size = 64
+
+[node name="TrackSelect" type="Control" unique_id=1035160871]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ws1dx")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=980057841]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1058910611]
+own_world_3d = true
+world_3d = SubResource("World3D_ws1dx")
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="SpringArm3D" type="SpringArm3D" parent="SubViewportContainer/SubViewport" unique_id=958964901]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0)
+spring_length = 200.0
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/SpringArm3D" unique_id=1760322759]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 10)
+fov = 90.0
+size = 0.1
+
+[node name="Select" type="Button" parent="." unique_id=1113898666]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1165557074]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.4
+anchor_right = 0.98
+anchor_bottom = 0.6
+mouse_filter = 2
+
+[node name="Left" type="Button" parent="HBoxContainer" unique_id=2056012268]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 84
+text = "←"
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer" unique_id=908298446]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 8.0
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dfara")
+
+[node name="Right" type="Button" parent="HBoxContainer" unique_id=1944017834]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 84
+text = "→"
+
+[node name="Label" type="Label" parent="." unique_id=1655479127]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.2
+text = "Track 0"
+label_settings = SubResource("LabelSettings_dfara")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="Select" to="." method="_on_select_pressed"]
+[connection signal="pressed" from="HBoxContainer/Left" to="." method="_on_left_pressed"]
+[connection signal="pressed" from="HBoxContainer/Right" to="." method="_on_right_pressed"]

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cf2d4k4oxmhsd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dfara"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dfara"]
+font_size = 32
+
+[node name="Placement" type="HBoxContainer" unique_id=751535730]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/_edit_vertical_guides_ = [645.0]
+
+[node name="VSeparator" type="VSeparator" parent="." unique_id=1070846428]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dfara")
+
+[node name="Number" type="Label" parent="." unique_id=2034830688]
+layout_mode = 2
+text = "1. "
+label_settings = SubResource("LabelSettings_dfara")
+
+[node name="VSeparator2" type="VSeparator" parent="." unique_id=1601162075]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dfara")
+
+[node name="Color" type="ColorRect" parent="." unique_id=387061546]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="VSeparator3" type="VSeparator" parent="." unique_id=773706220]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dfara")
+
+[node name="Name" type="Label" parent="." unique_id=1724519506]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+text = "Player"
+label_settings = SubResource("LabelSettings_dfara")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator4" type="VSeparator" parent="." unique_id=1956350830]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dfara")

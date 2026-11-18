@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dfirvkluc5qcq"]
+
+[ext_resource type="Script" uid="uid://cu4rd68vn1fln" path="res://Other/beer_upon_ye.gd" id="1_t33f6"]
+[ext_resource type="PackedScene" uid="uid://7eemypta0ysi" path="res://Scenes/Car/car.tscn" id="2_8x6x4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dddx7"]
+sky_top_color = Color(0.14163253, 0.0002736955, 0.29535314, 1)
+sky_horizon_color = Color(0.7278604, 0.14984903, 9.62615e-08, 1)
+ground_bottom_color = Color(0.68235296, 0.23137255, 0, 1)
+ground_horizon_color = Color(0.7294118, 0.14901961, 0, 1)
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="Sky_mglaf"]
+sky_material = SubResource("ProceduralSkyMaterial_dddx7")
+
+[sub_resource type="Environment" id="Environment_2lyh1"]
+background_mode = 2
+background_energy_multiplier = 0.5
+sky = SubResource("Sky_mglaf")
+ambient_light_source = 3
+
+[sub_resource type="LabelSettings" id="LabelSettings_dfara"]
+font_size = 64
+outline_size = 32
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j6jrr"]
+albedo_color = Color(0.2, 0.2, 0.2, 1)
+roughness = 0.5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jbouo"]
+material = SubResource("StandardMaterial3D_j6jrr")
+size = Vector2(550, 550)
+
+[node name="BeerUponYe" type="Node3D" unique_id=726003561]
+script = ExtResource("1_t33f6")
+
+[node name="WorldEnvironment2" type="WorldEnvironment" parent="." unique_id=379380024]
+environment = SubResource("Environment_2lyh1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1333621726]
+transform = Transform3D(-0.49999997, 0.43301278, 0.75000006, -8.950915e-09, -0.8660254, 0.5000001, 0.8660253, 0.25000006, 0.4330126, 0, 4.6247935, 0)
+light_energy = 0.5
+sky_mode = 1
+
+[node name="Car" parent="." unique_id=835812993 instance=ExtResource("2_8x6x4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Timer" type="Timer" parent="." unique_id=1874947769]
+wait_time = 2.0
+autostart = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=246513113]
+transform = Transform3D(-3.9615962e-08, -0.08715577, 0.9961947, 1.847323e-08, 0.9961947, 0.08715577, -1, 2.1855694e-08, -3.7855173e-08, 2.8088338, 1.5147953, 0.35699758)
+fov = 90.0
+
+[node name="Label" type="Label" parent="." unique_id=222003571]
+visible = false
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.2
+grow_horizontal = 2
+grow_vertical = 2
+text = "Beer Upon Ye"
+label_settings = SubResource("LabelSettings_dfara")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Plane" type="MeshInstance3D" parent="." unique_id=1736517766]
+mesh = SubResource("PlaneMesh_jbouo")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

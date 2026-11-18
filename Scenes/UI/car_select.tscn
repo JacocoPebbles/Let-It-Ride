@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://tnc4ik2ctcl8"]
+
+[ext_resource type="Script" uid="uid://d1i3rbhabg54u" path="res://Scenes/UI/car_select.gd" id="1_ewyxi"]
+[ext_resource type="PackedScene" uid="uid://bglnigb4ne0jh" path="res://Scenes/Car/player.tscn" id="2_ewyxi"]
+
+[sub_resource type="World3D" id="World3D_xbjqs"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5sfry"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+sun_angle_max = 0.0
+energy_multiplier = 0.0
+
+[sub_resource type="Sky" id="Sky_j6jrr"]
+sky_material = SubResource("ProceduralSkyMaterial_5sfry")
+
+[sub_resource type="Environment" id="Environment_dfara"]
+background_mode = 2
+sky = SubResource("Sky_j6jrr")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.2
+reflected_light_source = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ewyxi"]
+shading_mode = 0
+albedo_color = Color(0.1, 0.1, 0.1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dfara"]
+material = SubResource("StandardMaterial3D_ewyxi")
+top_radius = 2.5
+bottom_radius = 2.5
+height = 20.0
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pjkv5"]
+height = 20.0
+radius = 2.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ewyxi"]
+radius = 0.01
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_elwj7"]
+bg_color = Color(0.15, 0.15, 0.15, 1)
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="Theme" id="Theme_dfara"]
+ItemList/constants/v_separation = 15
+ItemList/font_sizes/font_size = 32
+
+[node name="CarSelect" type="Control" unique_id=503467618]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_ewyxi")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=2075636757]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1620710211]
+own_world_3d = true
+world_3d = SubResource("World3D_xbjqs")
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=681352312]
+environment = SubResource("Environment_dfara")
+
+[node name="Node3D" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=3847390]
+
+[node name="Platform" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=421117899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D/Platform" unique_id=459561444]
+mesh = SubResource("CylinderMesh_dfara")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Node3D/Platform" unique_id=375804045]
+shape = SubResource("CylinderShape3D_pjkv5")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=472684077]
+transform = Transform3D(-1, 2.2626677e-08, -8.444391e-08, 0, 0.96592575, 0.258819, 8.742278e-08, 0.258819, -0.96592575, 0, 0.8, 0)
+collision_mask = 0
+shape = SubResource("SphereShape3D_ewyxi")
+spring_length = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/Node3D/SpringArm3D" unique_id=1216532015]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 0, 4)
+fov = 60.0
+size = 5.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="SubViewportContainer/SubViewport/Node3D/SpringArm3D/Camera3D" unique_id=823092473]
+transform = Transform3D(0.86602527, 2.1765656e-08, -0.50000024, 0.043577895, 0.99619484, 0.07547921, 0.4980976, -0.08715582, 0.8627299, -2.0000002, 0.4442067, -0.4630952)
+light_energy = 0.5
+spot_range = 10.0
+spot_attenuation = 0.5
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="SubViewportContainer/SubViewport/Node3D/SpringArm3D/Camera3D" unique_id=212482528]
+transform = Transform3D(0.0405695, 0.36599824, -0.9297309, -0.13544324, 0.9239229, 0.35780165, 0.9899543, 0.1114099, 0.087055065, -5, 1.8122876, -4.2218666)
+light_energy = 0.5
+spot_range = 10.0
+spot_attenuation = 0.5
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="SubViewportContainer/SubViewport/Node3D/SpringArm3D/Camera3D" unique_id=1691362384]
+transform = Transform3D(0.14291453, -0.339764, 0.92958903, -0.13476813, 0.923802, 0.35836795, -0.9805168, -0.17649496, 0.08623535, 5, 1.812, -4.222)
+light_energy = 0.5
+spot_range = 10.0
+spot_attenuation = 0.5
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="SubViewportContainer/SubViewport/Node3D/SpringArm3D/Camera3D" unique_id=2084827338]
+transform = Transform3D(0.86356586, -0.07522919, 0.49859262, 0.0434966, 0.99623615, 0.07497873, -0.50235647, -0.043061987, 0.86358774, 2, 0.444, -0.463)
+light_energy = 0.5
+spot_range = 10.0
+spot_attenuation = 0.5
+
+[node name="Player" parent="SubViewportContainer/SubViewport/Node3D" unique_id=835812993 instance=ExtResource("2_ewyxi")]
+
+[node name="Color" type="FoldableContainer" parent="." unique_id=311974111]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 0.26
+anchor_bottom = 1.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/panel = SubResource("StyleBoxFlat_elwj7")
+folded = true
+title = "Color"
+title_position = 1
+
+[node name="ColorPicker" type="ColorPicker" parent="Color" unique_id=124626352]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 2
+edit_alpha = false
+edit_intensity = false
+can_add_swatches = false
+sampler_visible = false
+hex_visible = false
+presets_visible = false
+
+[node name="Body" type="FoldableContainer" parent="." unique_id=1325950026]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.76
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/panel = SubResource("StyleBoxFlat_elwj7")
+folded = true
+title = "Body"
+title_alignment = 2
+title_position = 1
+
+[node name="ItemList" type="ItemList" parent="Body" unique_id=748720788]
+visible = false
+layout_mode = 2
+theme = SubResource("Theme_dfara")
+auto_width = true
+auto_height = true
+item_count = 3
+item_0/text = "Basic"
+item_1/text = "Sleek"
+item_2/text = "Truck"
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="color_changed" from="Color/ColorPicker" to="." method="_on_color_picker_color_changed"]
+[connection signal="item_selected" from="Body/ItemList" to="." method="_on_item_list_item_selected"]

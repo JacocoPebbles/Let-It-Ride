@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://cywga5neil4tk"]
+
+[ext_resource type="Script" uid="uid://bd80jmd1wxbwp" path="res://Scenes/Bets/slots.gd" id="1_ahcb4"]
+[ext_resource type="Texture2D" uid="uid://p6cbtyvut0g5" path="res://Graphics/Other/SlotIcons.png" id="2_xbek7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b63sn"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5, 0.5, 0.5, 0.11764706)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ahcb4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xbek7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lseme"]
+atlas = ExtResource("2_xbek7")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qidn"]
+atlas = ExtResource("2_xbek7")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2dtn"]
+atlas = ExtResource("2_xbek7")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_556hm"]
+atlas = ExtResource("2_xbek7")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lxvv"]
+atlas = ExtResource("2_xbek7")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dfara"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lseme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4qidn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2dtn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_556hm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6lxvv")
+}],
+"loop": 1,
+"name": &"Spin",
+"speed": 16.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Theme" id="Theme_ahcb4"]
+default_font_size = 24
+VBoxContainer/constants/separation = 12
+
+[sub_resource type="Animation" id="Animation_ur4pr"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ijskw"]
+_data = {
+&"RESET": SubResource("Animation_ur4pr")
+}
+
+[node name="Slots" type="FoldableContainer" unique_id=1316144011]
+anchors_preset = -1
+anchor_left = 0.65
+anchor_right = 1.0
+anchor_bottom = 0.4
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(-164, -81)
+folded = true
+title = "Slots"
+script = ExtResource("1_ahcb4")
+
+[node name="Slots" type="Panel" parent="." unique_id=78306230]
+visible = false
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_b63sn")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Slots" unique_id=727036887]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="VSeparator2" type="VSeparator" parent="Slots/HBoxContainer" unique_id=1196246263]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ahcb4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Slots/HBoxContainer" unique_id=536585112]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Slots/HBoxContainer/VBoxContainer" unique_id=426001635]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_xbek7")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Slots/HBoxContainer/VBoxContainer" unique_id=237886881]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Slots/HBoxContainer/VBoxContainer/SubViewportContainer" unique_id=1831060892]
+disable_3d = true
+handle_input_locally = false
+size = Vector2i(276, 94)
+render_target_update_mode = 0
+
+[node name="Spin1" type="AnimatedSprite2D" parent="Slots/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport" unique_id=880143081]
+position = Vector2(36.41604, 53.6285)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_dfara")
+animation = &"Spin"
+frame = 1
+frame_progress = 0.82570064
+
+[node name="Spin2" type="AnimatedSprite2D" parent="Slots/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport" unique_id=274715242]
+position = Vector2(124.152054, 53.816)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_dfara")
+animation = &"Spin"
+frame = 1
+frame_progress = 0.82570064
+
+[node name="Spin3" type="AnimatedSprite2D" parent="Slots/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport" unique_id=962976006]
+position = Vector2(206.15204, 52.816)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_dfara")
+animation = &"Spin"
+frame = 1
+frame_progress = 0.82570064
+
+[node name="HSeparator3" type="HSeparator" parent="Slots/HBoxContainer/VBoxContainer" unique_id=569855489]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_xbek7")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Slots/HBoxContainer/VBoxContainer" unique_id=1801332891]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Button" type="Button" parent="Slots/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=574381855]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SpinBox" type="SpinBox" parent="Slots/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=22784866]
+layout_mode = 2
+theme = SubResource("Theme_ahcb4")
+min_value = 1.0
+value = 1.0
+rounded = true
+alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="Slots/HBoxContainer/VBoxContainer" unique_id=384190507]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_xbek7")
+
+[node name="VSeparator" type="VSeparator" parent="Slots/HBoxContainer" unique_id=1636394634]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ahcb4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1236298746]
+libraries/ = SubResource("AnimationLibrary_ijskw")
+
+[connection signal="pressed" from="Slots/HBoxContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_button_pressed"]

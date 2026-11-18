@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://de8b8mrbl22ck"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1foum"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_8y15a"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 300.0
+dof_blur_far_transition = -1.0
+dof_blur_amount = 0.05
+
+[node name="CameraController" type="SpringArm3D" unique_id=1375600989]
+transform = Transform3D(1, 0, 0, 0, 0.9510564, 0.30901694, 0, -0.30901694, 0.9510564, 0, 0, 0)
+collision_mask = 0
+shape = SubResource("SphereShape3D_1foum")
+spring_length = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=623895243]
+transform = Transform3D(1, 0, 0, 0, 0.96592593, -0.25881907, 0, 0.25881907, 0.96592593, 0, 4.7683716e-07, 6)
+cull_mask = 3
+attributes = SubResource("CameraAttributesPractical_8y15a")
+size = 3.0

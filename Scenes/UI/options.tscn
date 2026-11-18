@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://bkc3hqh2me6x5"]
+
+[ext_resource type="Script" uid="uid://dihmtdwioeem6" path="res://Scenes/UI/options.gd" id="1_sncl2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dfara"]
+font_size = 32
+
+[sub_resource type="Theme" id="Theme_j6jrr"]
+LineEdit/font_sizes/font_size = 32
+
+[sub_resource type="DPITexture" id="DPITexture_jt3no"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#fff\" fill-opacity=\".75\" rx=\"2.333\"/><path fill=\"#1a1a1a\" d=\"m11.5 3.75-5.6 5.6-1.7-1.7-1.5 1.5 3.2 3.2 7.1-7.1z\"/></svg>
+"
+base_scale = 4.0
+
+[sub_resource type="DPITexture" id="DPITexture_j6lap"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#1a1a1a\" fill-opacity=\".5\" rx=\"2.333\"/></svg>
+"
+base_scale = 4.0
+
+[sub_resource type="Theme" id="Theme_dfara"]
+CheckBox/icons/checked = SubResource("DPITexture_jt3no")
+CheckBox/icons/unchecked = SubResource("DPITexture_j6lap")
+
+[node name="Options" type="Control" unique_id=1979815671]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sncl2")
+
+[node name="Panel" type="Panel" parent="." unique_id=1304247370]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=980927633]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.1
+anchor_right = 0.8
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Scroll" unique_id=1002903067]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Difficulty" type="HBoxContainer" parent="Scroll/Box" unique_id=1061808994]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Scroll/Box/Difficulty" unique_id=1471216454]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Difficulty"
+label_settings = SubResource("LabelSettings_dfara")
+vertical_alignment = 1
+
+[node name="OptionButton" type="OptionButton" parent="Scroll/Box/Difficulty" unique_id=1757206919]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+alignment = 1
+allow_reselect = true
+
+[node name="Racers" type="HBoxContainer" parent="Scroll/Box" unique_id=1177815268]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Scroll/Box/Racers" unique_id=794976863]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Racers"
+label_settings = SubResource("LabelSettings_dfara")
+vertical_alignment = 1
+
+[node name="SpinBox" type="SpinBox" parent="Scroll/Box/Racers" unique_id=1665399403]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = SubResource("Theme_j6jrr")
+min_value = 1.0
+max_value = 16.0
+value = 8.0
+rounded = true
+alignment = 1
+
+[node name="Screens" type="HBoxContainer" parent="Scroll/Box" unique_id=2055124537]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Scroll/Box/Screens" unique_id=2104959195]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Screens"
+label_settings = SubResource("LabelSettings_dfara")
+vertical_alignment = 1
+
+[node name="SpinBox" type="SpinBox" parent="Scroll/Box/Screens" unique_id=1896935431]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = SubResource("Theme_j6jrr")
+min_value = 1.0
+max_value = 16.0
+value = 1.0
+rounded = true
+alignment = 1
+
+[node name="Player" type="HBoxContainer" parent="Scroll/Box" unique_id=292498926]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Scroll/Box/Player" unique_id=1870450841]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Player"
+label_settings = SubResource("LabelSettings_dfara")
+vertical_alignment = 1
+
+[node name="CheckButton" type="CheckBox" parent="Scroll/Box/Player" unique_id=802010175]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+theme = SubResource("Theme_dfara")
+button_pressed = true
+text = "     "
+alignment = 2
+
+[node name="Debug" type="HBoxContainer" parent="Scroll/Box" unique_id=1606825240]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Scroll/Box/Debug" unique_id=610377128]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Debug"
+label_settings = SubResource("LabelSettings_dfara")
+vertical_alignment = 1
+
+[node name="CheckButton" type="CheckBox" parent="Scroll/Box/Debug" unique_id=1348417947]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+theme = SubResource("Theme_dfara")
+text = "     "
+alignment = 2

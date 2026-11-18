@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c5i4lw4vvpgse"]
+
+[ext_resource type="PackedScene" uid="uid://7eemypta0ysi" path="res://Scenes/Car/car.tscn" id="1_rx2wy"]
+[ext_resource type="Script" uid="uid://cp4akiqekjxns" path="res://Scenes/Car/car_ai.gd" id="2_qm1g7"]
+
+[node name="CarAI" unique_id=835812993 instance=ExtResource("1_rx2wy")]
+script = ExtResource("2_qm1g7")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." index="14" unique_id=609531064]
+path_desired_distance = 10.0
+target_desired_distance = 50.0
+path_height_offset = -0.5
+path_max_distance = 20.01
+avoidance_enabled = true
+height = 2.0
+radius = 0.01
+neighbor_distance = 0.1
+max_neighbors = 1
+time_horizon_agents = 0.0
+time_horizon_obstacles = 5.0
+max_speed = 30.0
+keep_y_velocity = false
+debug_enabled = true
+debug_use_custom = true
+debug_path_custom_color = Color(1, 0, 0, 1)
+debug_path_custom_point_size = 2.0
+
+[node name="OOBTimer" parent="OOBRay" parent_id_path=PackedInt32Array(1419504829) index="0" unique_id=839823463]
+wait_time = 1.5
+
+[node name="ShootRay" type="RayCast3D" parent="." index="19" unique_id=1150437371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.5)
+target_position = Vector3(0, 0, -40)
+collision_mask = 2
+
+[node name="Unstuck" type="Timer" parent="." index="21" unique_id=21782892]
+wait_time = 1.5
+one_shot = true
+
+[connection signal="navigation_finished" from="NavigationAgent3D" to="." method="_on_agent_navigation_finished"]
+[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_safe_velocity_computed"]
+[connection signal="timeout" from="Unstuck" to="." method="_on_unstuck_timeout"]

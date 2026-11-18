@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cxevyy0suqkbg"]
+
+[ext_resource type="Script" uid="uid://cyhqol4k4nu4" path="res://Scenes/Bets/place.gd" id="1_6e61f"]
+
+[sub_resource type="Theme" id="Theme_dfara"]
+default_font_size = 28
+VBoxContainer/constants/separation = 12
+
+[node name="Place" type="VBoxContainer" unique_id=1863353142]
+theme = SubResource("Theme_dfara")
+alignment = 1
+script = ExtResource("1_6e61f")
+metadata/_tab_index = 0
+
+[node name="Top" type="HBoxContainer" parent="." unique_id=22495150]
+layout_mode = 2
+size_flags_vertical = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="Top" unique_id=1359097071]
+layout_mode = 2
+theme = SubResource("Theme_dfara")
+text = "Betting "
+
+[node name="Amount" type="SpinBox" parent="Top" unique_id=608173202]
+layout_mode = 2
+size_flags_vertical = 4
+theme = SubResource("Theme_dfara")
+rounded = true
+alignment = 1
+
+[node name="Label2" type="Label" parent="Top" unique_id=1486081494]
+layout_mode = 2
+theme = SubResource("Theme_dfara")
+text = " on "
+
+[node name="Bottom" type="HBoxContainer" parent="." unique_id=1264007258]
+layout_mode = 2
+size_flags_vertical = 2
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Bottom" unique_id=1120099214]
+layout_mode = 2
+size_flags_stretch_ratio = 0.5
+stretch_mode = 1
+alignment_horizontal = 2
+
+[node name="ColorRect" type="ColorRect" parent="Bottom/AspectRatioContainer" unique_id=973296121]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Racer" type="OptionButton" parent="Bottom" unique_id=972900188]
+layout_mode = 2
+size_flags_vertical = 4
+theme = SubResource("Theme_dfara")
+allow_reselect = true
+
+[node name="Label" type="Label" parent="Bottom" unique_id=649814172]
+layout_mode = 2
+theme = SubResource("Theme_dfara")
+text = " to get 1st."

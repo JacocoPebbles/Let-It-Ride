@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://3ci62jinmy2t"]
+
+[ext_resource type="Script" uid="uid://cp4akiqekjxns" path="res://Scenes/Car/car_ai.gd" id="1_rx2wy"]
+
+[node name="CarAI" unique_id=835812993]
+script = ExtResource("1_rx2wy")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." index="14" unique_id=609531064]
+path_desired_distance = 10.0
+target_desired_distance = 40.0
+path_height_offset = -0.5
+path_max_distance = 30.01
+navigation_layers = 3
+simplify_path = true
+simplify_epsilon = 5.0
+avoidance_enabled = true
+height = 2.0
+radius = 8.0
+time_horizon_agents = 3.0
+time_horizon_obstacles = 1.0
+max_speed = 50.0
+debug_use_custom = true
+debug_path_custom_color = Color(0, 0, 0, 1)
+debug_path_custom_point_size = 10.0
+
+[connection signal="navigation_finished" from="NavigationAgent3D" to="." method="_on_agent_navigation_finished"]
+[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_safe_velocity_computed"]

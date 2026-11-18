@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cwyyphharrc4l"]
+
+[ext_resource type="Script" uid="uid://dxdtslohhnyw8" path="res://Scenes/Tracks/checkpoint.gd" id="1_luqgl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dfara"]
+size = Vector3(120, 15, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+transparency = 1
+shading_mode = 2
+albedo_color = Color(1, 1, 1, 0.19607843)
+
+[node name="Checkpoint" type="Area3D" unique_id=636310717]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_luqgl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1570341782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("BoxShape3D_dfara")
+
+[node name="Checks" type="Node3D" parent="." unique_id=1810851279]
+
+[node name="Check0" type="Node3D" parent="Checks" unique_id=694781362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 0)
+
+[node name="Check1" type="Node3D" parent="Checks" unique_id=1206681581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 0)
+
+[node name="Check2" type="Node3D" parent="Checks" unique_id=1728122019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+
+[node name="Check3" type="Node3D" parent="Checks" unique_id=1545437475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="Check4" type="Node3D" parent="Checks" unique_id=1040258820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+
+[node name="Check5" type="Node3D" parent="Checks" unique_id=214715695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 0)
+
+[node name="Box" type="CSGBox3D" parent="." unique_id=33073539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+visible = false
+size = Vector3(120, 15, 1)
+material = SubResource("StandardMaterial3D_0xm2m")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://dqpimfjbivb23"]
+
+[ext_resource type="Script" uid="uid://2gvfaxoubh7b" path="res://Scenes/Bets/clicker.gd" id="1_nta30"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nta30"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5, 0.5, 0.5, 0.11764706)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dfara"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j6jrr"]
+
+[node name="Clicker" type="FoldableContainer" unique_id=1787949133]
+anchors_preset = -1
+anchor_right = 0.25
+anchor_bottom = 0.3
+grow_horizontal = 2
+grow_vertical = 2
+title = "Clicker"
+script = ExtResource("1_nta30")
+
+[node name="Timer" type="Timer" parent="." unique_id=2082528830]
+
+[node name="Clicker" type="Panel" parent="." unique_id=154466238]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_nta30")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Clicker" unique_id=745238805]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="VSeparator2" type="VSeparator" parent="Clicker/HBoxContainer" unique_id=899855350]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.25
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dfara")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Clicker/HBoxContainer" unique_id=607080724]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Clicker/HBoxContainer/VBoxContainer" unique_id=1426831545]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_j6jrr")
+
+[node name="ProgressBar" type="ProgressBar" parent="Clicker/HBoxContainer/VBoxContainer" unique_id=1319605190]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+show_percentage = false
+
+[node name="HSeparator3" type="HSeparator" parent="Clicker/HBoxContainer/VBoxContainer" unique_id=701112972]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_j6jrr")
+
+[node name="Button" type="Button" parent="Clicker/HBoxContainer/VBoxContainer" unique_id=1877711933]
+layout_mode = 2
+size_flags_vertical = 3
+disabled = true
+
+[node name="HSeparator2" type="HSeparator" parent="Clicker/HBoxContainer/VBoxContainer" unique_id=1665058259]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_j6jrr")
+
+[node name="VSeparator" type="VSeparator" parent="Clicker/HBoxContainer" unique_id=173060024]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.25
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dfara")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="Clicker/HBoxContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b7e84evkynbbp"]
+
+[ext_resource type="Script" uid="uid://dfvkjlrm16i3l" path="res://Scenes/Bets/sportsman.gd" id="1_m4uxc"]
+
+[sub_resource type="Theme" id="Theme_dfara"]
+default_font_size = 28
+VBoxContainer/constants/separation = 12
+
+[node name="Sportsman" type="VBoxContainer" unique_id=1863353142]
+theme = SubResource("Theme_dfara")
+alignment = 1
+script = ExtResource("1_m4uxc")
+metadata/_tab_index = 0
+
+[node name="Top" type="HBoxContainer" parent="." unique_id=22495150]
+layout_mode = 2
+size_flags_vertical = 6
+alignment = 1
+
+[node name="Label" type="Label" parent="Top" unique_id=1359097071]
+layout_mode = 2
+theme = SubResource("Theme_dfara")
+text = "Invest"
+
+[node name="Amount" type="SpinBox" parent="Top" unique_id=608173202]
+layout_mode = 2
+size_flags_vertical = 4
+theme = SubResource("Theme_dfara")
+rounded = true
+alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=202556008]
+wait_time = 0.5
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

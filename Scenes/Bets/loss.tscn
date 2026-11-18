@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dmy6lpc5qhbst"]
+
+[ext_resource type="Script" uid="uid://ddi6hsdkbwg4r" path="res://Scenes/Bets/loss.gd" id="1_j4qki"]
+
+[sub_resource type="Theme" id="Theme_dfara"]
+default_font_size = 28
+VBoxContainer/constants/separation = 12
+
+[node name="Loss" type="VBoxContainer" unique_id=1863353142]
+theme = SubResource("Theme_dfara")
+alignment = 1
+script = ExtResource("1_j4qki")
+metadata/_tab_index = 0
+
+[node name="Top" type="HBoxContainer" parent="." unique_id=22495150]
+layout_mode = 2
+size_flags_vertical = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="Top" unique_id=1359097071]
+layout_mode = 2
+theme = SubResource("Theme_dfara")
+text = "Betting "
+
+[node name="Amount" type="SpinBox" parent="Top" unique_id=608173202]
+layout_mode = 2
+size_flags_vertical = 4
+theme = SubResource("Theme_dfara")
+rounded = true
+alignment = 1
+
+[node name="Bottom" type="HBoxContainer" parent="." unique_id=1264007258]
+layout_mode = 2
+size_flags_vertical = 6
+alignment = 1
+
+[node name="Label2" type="Label" parent="Bottom" unique_id=1486081494]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_dfara")
+text = "that"
+horizontal_alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Bottom" unique_id=1120099214]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+stretch_mode = 1
+alignment_horizontal = 2
+
+[node name="ColorRect" type="ColorRect" parent="Bottom/AspectRatioContainer" unique_id=973296121]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Racer" type="OptionButton" parent="Bottom" unique_id=972900188]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.5
+theme = SubResource("Theme_dfara")
+allow_reselect = true
+
+[node name="Label" type="Label" parent="Bottom" unique_id=649814172]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_dfara")
+text = " will"
+
+[node name="Bottom2" type="HBoxContainer" parent="." unique_id=752713518]
+layout_mode = 2
+size_flags_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Bottom2" unique_id=1772545836]
+layout_mode = 2
+theme = SubResource("Theme_dfara")
+text = "finish last."

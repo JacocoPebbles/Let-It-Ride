@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://j8t42uu78cgk"]
+
+[ext_resource type="Script" uid="uid://bd80jmd1wxbwp" path="res://Scenes/Bets/slots.gd" id="1_c5nhy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b63sn"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5, 0.5, 0.5, 0.11764706)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ahcb4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xbek7"]
+
+[sub_resource type="Theme" id="Theme_ahcb4"]
+default_font_size = 24
+VBoxContainer/constants/separation = 12
+
+[sub_resource type="Animation" id="Animation_ur4pr"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ijskw"]
+_data = {
+&"RESET": SubResource("Animation_ur4pr")
+}
+
+[node name="Blackjack" type="FoldableContainer" unique_id=1316144011]
+anchors_preset = -1
+anchor_left = 0.65
+anchor_top = 0.05
+anchor_right = 1.0
+anchor_bottom = 0.45
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(-164, -81)
+title = "Blackjack"
+script = ExtResource("1_c5nhy")
+
+[node name="Blackjack" type="Panel" parent="." unique_id=78306230]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_b63sn")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Blackjack" unique_id=727036887]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="VSeparator2" type="VSeparator" parent="Blackjack/HBoxContainer" unique_id=1196246263]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ahcb4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Blackjack/HBoxContainer" unique_id=536585112]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Blackjack/HBoxContainer/VBoxContainer" unique_id=426001635]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_xbek7")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Blackjack/HBoxContainer/VBoxContainer" unique_id=237886881]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Blackjack/HBoxContainer/VBoxContainer/SubViewportContainer" unique_id=1831060892]
+disable_3d = true
+handle_input_locally = false
+size = Vector2i(276, 94)
+render_target_update_mode = 4
+
+[node name="HSeparator3" type="HSeparator" parent="Blackjack/HBoxContainer/VBoxContainer" unique_id=569855489]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_xbek7")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Blackjack/HBoxContainer/VBoxContainer" unique_id=1801332891]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Button" type="Button" parent="Blackjack/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=574381855]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SpinBox" type="SpinBox" parent="Blackjack/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=22784866]
+layout_mode = 2
+theme = SubResource("Theme_ahcb4")
+min_value = 1.0
+value = 1.0
+rounded = true
+alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="Blackjack/HBoxContainer/VBoxContainer" unique_id=384190507]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_xbek7")
+
+[node name="VSeparator" type="VSeparator" parent="Blackjack/HBoxContainer" unique_id=1636394634]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+mouse_filter = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ahcb4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1236298746]
+libraries/ = SubResource("AnimationLibrary_ijskw")
+
+[connection signal="pressed" from="Blackjack/HBoxContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_button_pressed"]
