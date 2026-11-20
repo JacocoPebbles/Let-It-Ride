@@ -20,9 +20,12 @@ func _process(_delta: float) -> void:
 	repos()
 	spinbox.max_value = racer.money
 	
-	if auto and racer.money > floori(25.0 * racer.skill):
+	if auto and racer.money > floori(50.0 * racer.skill) and not spinning:
 		spinbox.value = 1.0
-		_on_button_pressed()
+		auto = false
+		await spin()
+		auto = true
+		
 
 func start() -> void:
 	spinbox.editable = true

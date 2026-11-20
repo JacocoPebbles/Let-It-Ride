@@ -17,7 +17,6 @@ func add_bets() -> void:
 		bet.auto = auto
 		add_child(bet)
 	main.connect("start", start_bets)
-	racer.connect("finish", racer_finish)
 
 func set_bets() -> void:
 	show()
@@ -35,6 +34,7 @@ func racer_finish(_racer: Car) -> void:
 		bet.end()
 
 func update() -> void:
+	racer.connect("finish", racer_finish)
 	for bet in bets:
 		bet.auto = auto
 		bet.racer = racer

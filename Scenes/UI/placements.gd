@@ -57,7 +57,7 @@ func update_money(index: int, amount: int) -> void:
 	money_amounts[index] = amount
 
 func update_gain_text(num: int, index: int) -> void:
-	gains[index].text = " -$%d" % num if num < 0 else " +$%d" % num
+	gains[index].text = " -$%d" % -num if num < 0 else " +$%d" % num
 
 func update_money_text(num: int, index: int) -> void:
 	money[index].text = " $%d" % num

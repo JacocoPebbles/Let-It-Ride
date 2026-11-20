@@ -17,8 +17,9 @@ func start() -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
+		if event.button_index != MOUSE_BUTTON_LEFT:
+			return
 		dragging = not dragging
-		print(dragging)
 		if dragging:
 			mouse_start = get_local_mouse_position()
 		#get_viewport().set_input_as_handled()
@@ -28,3 +29,4 @@ func _gui_input(event: InputEvent) -> void:
 
 func end() -> void:
 	set_process(false)
+	dragging = false

@@ -171,6 +171,7 @@ func reset() -> void:
 	placements = range(num_racers)
 	car_hues = range(0, num_racers).map(func(num): return float(num)/num_racers)
 	race_num = 0
+	$Tabs/TrackSelect.add_tracks()
 
 func set_item_probs() -> void:
 	item_probs = {}
@@ -281,10 +282,6 @@ func set_race() -> void:
 	num_ai = num_racers - num_players
 	create_racers()
 	
-	for i in range(len(track.checkpoints)):
-		track.checkpoints[i].index = i
-		track.checkpoints[i].connect("triggered", checkpoint_triggered)
-	
 	for screen in $Screens.get_children():
 		screen.set_environment(track.environment)
 	
@@ -381,6 +378,9 @@ func select_track(select: StringName) -> void:
 	track.has_offroad = track.get_node("InOffroad").get_child_count() > 0
 	add_child(track)
 	$Tabs.visible = false
+	for i in range(len(track.checkpoints)):
+		track.checkpoints[i].index = i
+		track.checkpoints[i].connect("triggered", checkpoint_triggered)
 
 func _on_exit_pressed() -> void:
 	if not playing:

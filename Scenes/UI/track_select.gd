@@ -10,12 +10,25 @@ var tracks := []
 var names := []
 var previews := []
 
+func _ready() -> void:
+	add_tracks()
+
 func _process(delta: float) -> void:
-	if visible:
-		arm.position = previews[selected]
-		arm.rotate_y(0.25 * delta)
+	arm.position = previews[selected]
+	arm.rotate_y(0.25 * delta)
+
+func add_tracks():
+	for scene in main.track_scenes.values():
+		var track = scene.instantiate()
+		screen.add_child(track)
+		tracks.append(track)
+		previews.append(track.get_node("PreviewPos").position)
+		names.append(track.name)
+	update()
 
 func update() -> void:
+	if not is_node_ready():
+		return
 	for track in tracks:
 		track.visible = false
 	tracks[selected].visible = true
@@ -40,18 +53,9 @@ func _on_select_pressed() -> void:
 	main.select_track(names[selected])
 
 func _on_visibility_changed() -> void:
-	if not visible:
-		free_tracks()
-		return
-	
-	for scene in main.track_scenes.values():
-		var track = scene.instantiate()
-		screen.add_child(track)
-		tracks.append(track)
-		previews.append(track.get_node("PreviewPos").position)
-		names.append(track.name)
-		"abc"
-	update()
+	if visible:
+		update()
+	set_process(visible)
 
 func free_tracks() -> void:
 	for track in tracks:

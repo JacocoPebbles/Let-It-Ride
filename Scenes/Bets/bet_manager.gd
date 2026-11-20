@@ -14,6 +14,7 @@ var in_bet_scenes := {
 	"Clicker": preload("res://Scenes/Bets/clicker.tscn"),
 	"Slots": preload("res://Scenes/Bets/slots.tscn"),
 	"Challenges": preload("res://Scenes/Bets/challenges.tscn"),
+	"Blackjack": preload("res://Scenes/Bets/blackjack.tscn"),
 	}
 var challenge_data := {
 	"hit": {"task": "HIT them", "reward": [5, 8], "time": [5.0, 7.5]},

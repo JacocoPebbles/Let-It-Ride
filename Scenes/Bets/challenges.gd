@@ -27,6 +27,9 @@ func _process(_delta: float) -> void:
 	time_bar.value = timer.time_left
 	
 	if challenge == "stop":
+		if auto:
+			racer.slowing = true
+		
 		if absf(racer.speed) <= 1.0:
 			payout()
 
