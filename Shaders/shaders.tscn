@@ -4,7 +4,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ov4wh"]
 shader = ExtResource("1_fmbgl")
-shader_parameter/brightness = 1.6000000760000002
+shader_parameter/brightness = 1.200000057
 shader_parameter/contrast = 1.08
 shader_parameter/saturation = 1.1
 shader_parameter/gamma = 1.10000004573023

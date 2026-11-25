@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c13eq8upvr5ih"]
+
+[ext_resource type="Shader" uid="uid://bttdivkh43267" path="res://Shaders/lineart.gdshader" id="1_dau3c"]
+[ext_resource type="ArrayMesh" uid="uid://d2dbn7burqnkn" path="res://Graphics/Tracks/Track1/Tree1.tres" id="2_nhhrq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_khqr8"]
+render_priority = 0
+shader = ExtResource("1_dau3c")
+shader_parameter/step_count = 3
+shader_parameter/thickness = 3.0000000298024
+shader_parameter/edge_color = Color(0, 0, 0, 1)
+shader_parameter/fade_start = 1000.0
+shader_parameter/fade_length = 100.0000014752188
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j4sqj"]
+size = Vector3(0.22682, 0.37239397, 0.22894806)
+
+[node name="Tree1" type="StaticBody3D" unique_id=1664357979]
+collision_layer = 256
+collision_mask = 0
+
+[node name="Tree" type="MeshInstance3D" parent="." unique_id=86004286]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, -0.3, 0)
+material_overlay = SubResource("ShaderMaterial_khqr8")
+mesh = ExtResource("2_nhhrq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=556841323]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 2.8083484, 0)
+shape = SubResource("BoxShape3D_j4sqj")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=704532289]
+height = 5.5
+vertices = PackedVector3Array(1.8, 0, 1.8, 1.8, 0, -1.8, -1.8, 0, -1.8, -1.8, 0, 1.8)

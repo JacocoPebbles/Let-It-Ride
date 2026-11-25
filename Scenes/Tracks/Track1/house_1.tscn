@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ce1wgcaoatabm"]
+
+[ext_resource type="Shader" uid="uid://bttdivkh43267" path="res://Shaders/lineart.gdshader" id="1_uyta8"]
+[ext_resource type="ArrayMesh" uid="uid://ih1olf13tif8" path="res://Graphics/Tracks/Track1/House1.tres" id="2_ltoa4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uyta8"]
+render_priority = 0
+shader = ExtResource("1_uyta8")
+shader_parameter/step_count = 3
+shader_parameter/thickness = 3.0000000298024
+shader_parameter/edge_color = Color(0, 0, 0, 1)
+shader_parameter/fade_start = 1000.0
+shader_parameter/fade_length = 100.0000014752188
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1726h"]
+size = Vector3(0.53174824, 0.78177524, 0.7777676)
+
+[node name="House 1" type="StaticBody3D" unique_id=889166521]
+collision_layer = 256
+collision_mask = 0
+
+[node name="House_1_LP" type="MeshInstance3D" parent="." unique_id=62446947]
+transform = Transform3D(30, 0, 0, 0, -1.3113416e-06, 30, 0, -30, -1.3113416e-06, 0, 0, 0)
+material_overlay = SubResource("ShaderMaterial_uyta8")
+mesh = ExtResource("2_ltoa4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1743555320]
+transform = Transform3D(30, 0, 0, 0, -1.3113416e-06, 30, 0, -30, -1.3113416e-06, -1.2685516, 11.307699, 1.0079281)
+shape = SubResource("BoxShape3D_1726h")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=1625855073]
+height = 25.0
+vertices = PackedVector3Array(7, 0, 12.5, -9, 0, 12.5, -9, 0, -10.5, 7, 0, -10.5)
+affect_navigation_mesh = true
+carve_navigation_mesh = true

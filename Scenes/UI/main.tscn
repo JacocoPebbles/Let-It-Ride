@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://ptdwydimtjrt" path="res://Other/item_dists.tscn" id="7_4jq3l"]
 [ext_resource type="PackedScene" uid="uid://dytivwnjnyend" path="res://Scenes/Bets/bet_manager.tscn" id="8_ayamy"]
 [ext_resource type="PackedScene" uid="uid://c2p8d7owp7mmi" path="res://Scenes/Shop/shop_manager.tscn" id="9_7dvw4"]
+[ext_resource type="PackedScene" uid="uid://cqkjdo85e58f7" path="res://Scenes/UI/final_placements.tscn" id="11_y7ngx"]
+[ext_resource type="PackedScene" uid="uid://d4lgds511yf8f" path="res://Scenes/UI/intro.tscn" id="12_smf5i"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dfara"]
 font_size = 172
@@ -83,7 +85,6 @@ layout_mode = 2
 metadata/_tab_index = 1
 
 [node name="TrackSelect" parent="Tabs" unique_id=1035160871 instance=ExtResource("4_40bib")]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
@@ -97,11 +98,16 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 4
 
+[node name="FinalPlacements" parent="." unique_id=560267451 instance=ExtResource("11_y7ngx")]
+visible = false
+
 [node name="BetManager" parent="." unique_id=786877266 instance=ExtResource("8_ayamy")]
 visible = false
+mouse_filter = 2
 
 [node name="ShopManager" parent="." unique_id=1638038685 instance=ExtResource("9_7dvw4")]
 visible = false
+mouse_filter = 2
 
 [node name="Pause" type="Control" parent="." unique_id=725141002]
 visible = false
@@ -120,6 +126,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 40
 text = "Exit?"
+
+[node name="Intro" parent="." unique_id=204865436 instance=ExtResource("12_smf5i")]
 
 [node name="Shaders" parent="." unique_id=1400124471 instance=ExtResource("3_ereyx")]
 

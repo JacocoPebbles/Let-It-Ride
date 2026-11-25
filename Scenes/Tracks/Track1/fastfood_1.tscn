@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://5ss5yjn2tdkv"]
+
+[ext_resource type="Shader" uid="uid://bttdivkh43267" path="res://Shaders/lineart.gdshader" id="1_ucsls"]
+[ext_resource type="ArrayMesh" uid="uid://de8t7uov8cukn" path="res://Graphics/Tracks/Track1/Fastfood1.tres" id="2_yv2xm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ucsls"]
+render_priority = 0
+shader = ExtResource("1_ucsls")
+shader_parameter/step_count = 3
+shader_parameter/thickness = 3.0000000298024
+shader_parameter/edge_color = Color(0, 0, 0, 1)
+shader_parameter/fade_start = 1000.0
+shader_parameter/fade_length = 100.0000014752188
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fwln0"]
+size = Vector3(16, 10, 18)
+
+[node name="Fastfood_1" type="StaticBody3D" unique_id=1783345943]
+collision_layer = 256
+collision_mask = 0
+
+[node name="Fastfood_1" type="MeshInstance3D" parent="." unique_id=1765873773]
+transform = Transform3D(11.37, 0, 0, 0, -4.969985e-07, 15, 0, -11.37, -6.556708e-07, 0, -0.3, 0)
+material_overlay = SubResource("ShaderMaterial_ucsls")
+mesh = ExtResource("2_yv2xm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1704943379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.953, 4.7, -0.953)
+shape = SubResource("BoxShape3D_fwln0")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=2024701322]
+height = 10.0
+vertices = PackedVector3Array(10, 0, 9.5, -9, 0, 9.5, -9, 0, -10.5, 10, 0, -10.5)
+affect_navigation_mesh = true
+carve_navigation_mesh = true

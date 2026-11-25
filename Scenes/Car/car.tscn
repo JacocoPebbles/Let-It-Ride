@@ -4,7 +4,8 @@
 [ext_resource type="Material" uid="uid://cfx6b34q0bout" path="res://Shaders/lineart_material.tres" id="2_ts3sh"]
 [ext_resource type="Shader" uid="uid://bttdivkh43267" path="res://Shaders/lineart.gdshader" id="3_afscr"]
 [ext_resource type="ArrayMesh" uid="uid://3dxs8gk5iuwd" path="res://Graphics/Car/CarMeshBasic.tres" id="3_nkh8f"]
-[ext_resource type="Texture2D" uid="uid://dj6lask0guamg" path="res://Graphics/Items/3-pack-beer/3-pack-beer_Bottle_texture_BaseColor.png" id="3_ts3sh"]
+[ext_resource type="Texture2D" uid="uid://dj6lask0guamg" path="res://Graphics(temp)/Items(temp)/3-pack-beer/3-pack-beer_Bottle_texture_BaseColor.png" id="3_ts3sh"]
+[ext_resource type="ArrayMesh" uid="uid://bo4vime5ntjal" path="res://Graphics/Car/Wheel.tres" id="4_imavk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y6gko"]
 resource_name = "Body"
@@ -33,80 +34,6 @@ roughness = 0.2
 emission_enabled = true
 emission = Color(1, 0, 0, 1)
 emission_energy_multiplier = 0.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lucmt"]
-resource_name = "Wheel"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0, 0, 0, 1)
-metallic = 1.0
-roughness = 0.0
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_161pe"]
-resource_name = "Rim"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.6030475, 0.6030475, 0.6030475, 1)
-metallic = 1.0
-roughness = 0.2
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_k3ywl"]
-_surfaces = [{
-"aabb": AABB(-0.00125, -0.0036955185, -0.0036955185, 0.0025, 0.007391037, 0.0073910374),
-"format": 34359742465,
-"index_count": 144,
-"index_data": PackedByteArray("AAABAAIAAQAAAAMAAwAEAAEAAgAFAAAABAADAAYABgAHAAQACAAHAAYACQAFAAIAAgAKAAkACQAKAAsADAAGAAMADQAFAAkACQAOAA0ABQANAA8ADwAAAAUADwANABAAEAANAA4AEAARAA8ADgASABAAEwASAA4AFAAPABEAAAAPABQAFAADAAAAEQAVABQAAwAUAAwADAAUABUAFQAWAAwADAAWABcAFwAYAAwABgAMABgAGQAYABcAFwAaABkAGQAaABMAGAAbAAYAGwAYABkABgAbAAgACAAbABwAGQAcABsAHAAdAAgACwAdABwAEwAeABkAHAAZAB4ADgAeABMAHAAfAAsAHgAfABwAHwAeAA4ACwAfAAkADgAJAB8A"),
-"name": "Wheel",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 32,
-"vertex_data": PackedByteArray("CtejuoEwcjvmosi6CtejuoEw8jrhoki6CtejuuaiSDqFMPK6CtejuoMwcjvhosg6CtejuoMw8jrhokg6CtejuuaiyDqDMHK7CtejuuaiyDqAMHI7CtejuuaiSDqFMPI6CtejuuaiSLqFMPI6CtejuuaiyLqAMHK7CtejuuaiSLqAMPK6CtejuoMw8rrhoki6CtejOuaiyDqAMHI7CtejOuaiyDqDMHK7CtejOuaiyLqAMHK7CtejOoEwcjvmosi6CtejOuaiSDqFMPK6CtejOoEw8jrhoki6CtejOuaiSLqAMPK6CtejOoMw8rrhoki6CtejOoMwcjvhosg6CtejOoMw8jrhokg6CtejOuaiSDqFMPI6CtejOuaiSLqFMPI6CtejOuaiyLqFMHI7CtejOoEwcrvhosg6CtejOoEw8rrhokg6CtejuuaiyLqFMHI7CtejuoEwcrvhosg6CtejuoEw8rrhokg6CtejOoMwcrvmosi6CtejuoMwcrvmosi6")
-}, {
-"aabb": AABB(-0.00125, -0.0018477592, -0.0018477595, 0.0025, 0.0036955185, 0.003695519),
-"format": 34359742465,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAACAAMAAAAEAAEAAAAFAAQABQAGAAQABgAHAAQACAAJAAoACAALAAkACAAMAAsADAANAAsADQAOAAsADgAPAAsA"),
-"name": "Rim",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 16,
-"vertex_data": PackedByteArray("CtejOoEw8rrhokg6CtejOuaiSDqFMPK6CtejOuaiSLqAMPK6CtejOoMw8rrhoki6CtejOoEw8jrhoki6CtejOuaiSLqFMPI6CtejOuaiSDqFMPI6CtejOoMw8jrhokg6CtejuoMw8jrhokg6CtejuuaiSDqFMPK6CtejuoEw8jrhoki6CtejuuaiSLqAMPK6CtejuuaiSDqFMPI6CtejuuaiSLqFMPI6CtejuoEw8rrhokg6CtejuoMw8rrhoki6")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_uwic6"]
-resource_name = "Wheel1"
-_surfaces = [{
-"aabb": AABB(-0.00125, -0.0036955185, -0.0036955185, 0.0025, 0.007391037, 0.0073910374),
-"attribute_data": PackedByteArray("AAAAAAAAAD8AAAAAAACAPgAAAD4AAIA+AAAAPgAAAD8AAIA+AAAAPwAAgD4AAIA+AADAPgAAgD4AAMA+AAAAPwAAAD8AAAA/AAAAPwAAgD4AACA/AACAPgAAID8AAAA/AABAPwAAAD8AAEA/AACAPgAAYD8AAIA+AABgPwAAAD8AAIA/AACAPgAAgD8AAAA/AAAAAAAAQD8AAAAAAAAAPwAAAD4AAAA/AAAAPgAAQD8AAAA+AABAPwAAAD4AAAA/AACAPgAAAD8AAIA+AABAPwAAgD4AAEA/AACAPgAAAD8AAMA+AAAAPwAAwD4AAEA/AADAPgAAQD8AAMA+AAAAPwAAAD8AAAA/AAAAPwAAQD8AAAA/AABAPwAAAD8AAAA/AAAgPwAAAD8AACA/AABAPwAAID8AAEA/AAAgPwAAAD8AAEA/AAAAPwAAQD8AAEA/AABAPwAAQD8AAEA/AAAAPwAAYD8AAAA/AABgPwAAQD8AAGA/AABAPwAAYD8AAAA/AACAPwAAAD8AAIA/AABAPwAAAD4AAIA/AAAAAAAAgD8AAAAAAABAPwAAAD4AAEA/AACAPgAAQD8AAIA+AACAPwAAwD4AAIA/AADAPgAAQD8AAAA/AABAPwAAAD8AAIA/AAAgPwAAgD8AACA/AABAPwAAQD8AAEA/AABAPwAAgD8AAGA/AACAPwAAYD8AAEA/AACAPwAAgD8AAIA/AABAPw=="),
-"format": 34359742487,
-"index_count": 144,
-"index_data": PackedByteArray("AAABAAIAAgADAAAABAADAAIAAgAFAAQABAAFAAYABgAHAAQACAAHAAYABgAJAAgACAAJAAoACgALAAgADAALAAoACgANAAwADAANAA4ADgAPAAwADwAOABAAEAARAA8AEgATABQAFAAVABIAFgAXABgAGAAZABYAGgAbABwAHAAdABoAHgAfACAAIAAhAB4AIgAjACQAJAAlACIAJgAnACgAKAApACYAKgArACwALAAtACoALgAvADAAMAAxAC4AMgAzADQANAA1ADIAMgA1ADYANgA3ADIAOAA3ADYANgA5ADgAOAA5ADoAOgA7ADgAPAA7ADoAOgA9ADwAPAA9AD4APgA/ADwAQAA/AD4APgBBAEAAQgBAAEEAQQBDAEIA"),
-"material": SubResource("StandardMaterial3D_lucmt"),
-"name": "Wheel",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 68,
-"vertex_data": PackedByteArray("CtejuoEwcjvmosi6CtejuoEw8jrhoki6CtejuuaiSDqFMPK6CtejuuaiyDqDMHK7CtejuuaiyLqAMHK7CtejuuaiSLqAMPK6CtejuoMw8rrhoki6CtejuoMwcrvmosi6CtejuoEwcrvhosg6CtejuoEw8rrhokg6CtejuuaiSLqFMPI6CtejuuaiyLqFMHI7CtejuuaiyDqAMHI7CtejuuaiSDqFMPI6CtejuoMw8jrhokg6CtejuoMwcjvhosg6CtejuoEw8jrhoki6CtejuoEwcjvmosi6CtejOoEwcjvmosi6CtejuoEwcjvmosi6CtejuuaiyDqDMHK7CtejOuaiyDqDMHK7CtejOuaiyDqDMHK7CtejuuaiyDqDMHK7CtejuuaiyLqAMHK7CtejOuaiyLqAMHK7CtejOuaiyLqAMHK7CtejuuaiyLqAMHK7CtejuoMwcrvmosi6CtejOoMwcrvmosi6CtejOoMwcrvmosi6CtejuoMwcrvmosi6CtejuoEwcrvhosg6CtejOoEwcrvhosg6CtejOoEwcrvhosg6CtejuoEwcrvhosg6CtejuuaiyLqFMHI7CtejOuaiyLqFMHI7CtejOuaiyLqFMHI7CtejuuaiyLqFMHI7CtejuuaiyDqAMHI7CtejOuaiyDqAMHI7CtejOuaiyDqAMHI7CtejuuaiyDqAMHI7CtejuoMwcjvhosg6CtejOoMwcjvhosg6CtejOoMwcjvhosg6CtejuoMwcjvhosg6CtejuoEwcjvmosi6CtejOoEwcjvmosi6CtejOuaiSDqFMPK6CtejOoEw8jrhoki6CtejOoEwcjvmosi6CtejOuaiyDqDMHK7CtejOuaiyLqAMHK7CtejOuaiSLqAMPK6CtejOoMw8rrhoki6CtejOoMwcrvmosi6CtejOoEwcrvhosg6CtejOoEw8rrhokg6CtejOuaiSLqFMPI6CtejOuaiyLqFMHI7CtejOuaiyDqAMHI7CtejOuaiSDqFMPI6CtejOoMw8jrhokg6CtejOoMwcjvhosg6CtejOoEw8jrhoki6CtejOoEwcjvmosi6AAD/f/+/AIAAAP9//78AgAAA/398pQCAAAD/f3ylAIAAAP9//3++kgAA/3//f76SAAD/f/9/QK0AAP9//39ArQAA/3//f73SAAD/f/9/vdIAAP9//39A7QAA/3//f0DtAAD/f3yl//8AAP9/fKX//wAA/3+B2v//AAD/f4Ha//8AAP9//v8AgAAA/3/+/wCA/7////+/AID/v////78AgP+/////vwCA/7////+/AID+/wAA/38AgP7/AAD/fwCA/v8AAP9/AID+/wAA/38AgP+/AAD/f/+f/78AAP9//5//vwAA/3//n/+/AAD/f/+f/38AAP9//7//fwAA/3//v/9/AAD/f/+//38AAP9//7//f/8//3//3/9//z//f//f/3//P/9//9//f/8//3//3/9//3//f////3//f/9/////f/9//3////9//3//f////3//v/+/////f/+//7////9//7//v////3//v/+/////f////v8AgP9////+/wCA/3////7/AID/f////v8AgP///398pQCA////f/+/AID///9//78AgP///398pQCA////f/9/vpL///9//3++kv///3//f0Ct////f/9/QK3+//9//3+90v7//3//f73S/v//f/9/QO3+//9//39A7f7//3+CWv///v//f4Ja///+//9/fSX///7//399Jf//////f/7/AID///9//v8AgA==")
-}, {
-"aabb": AABB(-0.00125, -0.0018477592, -0.0018477595, 0.0025, 0.0036955185, 0.003695519),
-"attribute_data": PackedByteArray("AAAAPwAAgD8AAAA+AACAPwAAgD4AAIA/AADAPgAAgD8AAIA/AACAPwAAID8AAIA/AABAPwAAgD8AAGA/AACAPwAAYD8AAIA+AAAAPgAAgD4AAAAAAACAPgAAgD4AAIA+AABAPwAAgD4AACA/AACAPgAAAD8AAIA+AADAPgAAgD4="),
-"format": 34359742487,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAACAAMAAAAEAAEAAAAFAAQABQAGAAQABgAHAAQACAAJAAoACAALAAkACAAMAAsADAANAAsADQAOAAsADgAPAAsA"),
-"material": SubResource("StandardMaterial3D_161pe"),
-"name": "Rim",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 16,
-"vertex_data": PackedByteArray("CtejOoEw8rrhokg6CtejOuaiSDqFMPK6CtejOuaiSLqAMPK6CtejOoMw8rrhoki6CtejOoEw8jrhoki6CtejOuaiSLqFMPI6CtejOuaiSDqFMPI6CtejOoMw8jrhokg6CtejuoMw8jrhokg6CtejuuaiSDqFMPK6CtejuoEw8jrhoki6CtejuuaiSLqAMPK6CtejuuaiSDqFMPI6CtejuuaiSLqFMPI6CtejuoEw8rrhokg6CtejuoMw8rrhoki6/v//f////7/+//9/////v/7//3////+//v//f////7/+//9/////v/7//3////+//v//f////7/+//9/////vwAA/3////+/AAD/f////78AAP9/////vwAA/3////+/AAD/f////78AAP9/////vwAA/3////+/AAD/f////78=")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_k3ywl")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nkh8f"]
 size = Vector3(1.6, 0.5, 2.8)
@@ -412,22 +339,22 @@ transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0
 [node name="WheelFL" type="MeshInstance3D" parent="Skin/Wheels" unique_id=1743650774]
 transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0.8, 0.35, 1.1)
 material_overlay = ExtResource("2_ts3sh")
-mesh = SubResource("ArrayMesh_uwic6")
+mesh = ExtResource("4_imavk")
 
 [node name="WheelFR" type="MeshInstance3D" parent="Skin/Wheels" unique_id=770095937]
 transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -0.8, 0.35, 1.1)
 material_overlay = ExtResource("2_ts3sh")
-mesh = SubResource("ArrayMesh_uwic6")
+mesh = ExtResource("4_imavk")
 
 [node name="WheelBL" type="MeshInstance3D" parent="Skin/Wheels" unique_id=2099300277]
 transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0.8, 0.35, -0.9)
 material_overlay = ExtResource("2_ts3sh")
-mesh = SubResource("ArrayMesh_uwic6")
+mesh = ExtResource("4_imavk")
 
 [node name="WheelBR" type="MeshInstance3D" parent="Skin/Wheels" unique_id=2032896577]
 transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -0.8, 0.35, -0.9)
 material_overlay = ExtResource("2_ts3sh")
-mesh = SubResource("ArrayMesh_uwic6")
+mesh = ExtResource("4_imavk")
 
 [node name="Headlights" type="Node3D" parent="." unique_id=522174091]
 visible = false

@@ -1,7 +1,6 @@
 extends Control
 
 @onready var main = get_tree().get_first_node_in_group("Main")
-var placement_scene = preload("res://Scenes/UI/placement.tscn")
 var done := false
 
 var placements = []

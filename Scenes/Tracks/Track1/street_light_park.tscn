@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://gf5ycqf7jvq"]
+
+[ext_resource type="Shader" uid="uid://bttdivkh43267" path="res://Shaders/lineart.gdshader" id="1_46jo7"]
+[ext_resource type="ArrayMesh" uid="uid://c7ognxma6jx5m" path="res://Graphics/Tracks/Track1/StreetlightPark.tres" id="2_46jo7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uygnx"]
+render_priority = 0
+shader = ExtResource("1_46jo7")
+shader_parameter/step_count = 3
+shader_parameter/thickness = 3.0000000298024
+shader_parameter/edge_color = Color(0, 0, 0, 1)
+shader_parameter/fade_start = 1000.0
+shader_parameter/fade_length = 100.0000014752188
+
+[node name="StreetlightPark" type="Node3D" unique_id=2098974829]
+
+[node name="Streetlight_Park" type="MeshInstance3D" parent="." unique_id=847018001]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0, 0)
+material_overlay = SubResource("ShaderMaterial_uygnx")
+mesh = ExtResource("2_46jo7")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1603043666]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 7.5, 0)
+light_energy = 4.0
+spot_range = 12.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1166154375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+light_energy = 0.3
+omni_range = 25.0
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=681391280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.2, -0.35)
+light_energy = 5.0
+area_size = Vector2(0.39, 1.5)
+
+[node name="AreaLight3D2" type="AreaLight3D" parent="." unique_id=1728851841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.2, 0.35)
+light_energy = 5.0
+area_size = Vector2(0.338, 1.3)
+
+[node name="AreaLight3D3" type="AreaLight3D" parent="." unique_id=1119664425]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.35, 8.2, 0)
+light_energy = 5.0
+area_size = Vector2(0.338, 1.3)
+
+[node name="AreaLight3D4" type="AreaLight3D" parent="." unique_id=541556485]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.35, 8.2, 0)
+light_energy = 5.0
+area_size = Vector2(0.338, 1.3)

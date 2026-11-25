@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bsfidj1s8klxs"]
 
 [ext_resource type="Script" uid="uid://cpu3fw8wevgmk" path="res://Scenes/Tracks/track.gd" id="1_i13gg"]
-[ext_resource type="CompressedTexture3D" uid="uid://daaj65pvhiean" path="res://Scenes/Tracks/track_1.ParticleCollision_data.exr" id="2_ukaqf"]
+[ext_resource type="CompressedTexture3D" uid="uid://daaj65pvhiean" path="res://Scenes/Tracks/Track1/track_1.ParticleCollision_data.exr" id="2_ukaqf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_c66cu"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

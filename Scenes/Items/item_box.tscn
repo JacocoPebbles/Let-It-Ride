@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dslymq216wp4"]
 
 [ext_resource type="Material" uid="uid://cfx6b34q0bout" path="res://Shaders/lineart_material.tres" id="1_5yvmc"]
-[ext_resource type="Texture2D" uid="uid://djtyk7c8hhg6" path="res://Graphics/Items/ItemBox/Item_Box_Box_BaseColor.png" id="1_80a4o"]
+[ext_resource type="Texture2D" uid="uid://djtyk7c8hhg6" path="res://Graphics(temp)/Items(temp)/ItemBox/Item_Box_Box_BaseColor.png" id="1_80a4o"]
 [ext_resource type="Script" uid="uid://crx8y8xnkioga" path="res://Scenes/Items/item_box.gd" id="1_ckw68"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_38hgp"]

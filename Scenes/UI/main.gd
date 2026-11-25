@@ -48,7 +48,7 @@ var debug := false
 var track
 var track_scenes = {
 	#&"Track0": preload("res://Scenes/Tracks/track_0.tscn"),
-	&"Track1": preload("res://Scenes/Tracks/track_1.tscn"),
+	&"Track1": preload("res://Scenes/Tracks/Track1/track_1.tscn"),
 	#&"Track2": preload("res://Scenes/Tracks/track_2.tscn"),
 	}
 
@@ -110,9 +110,9 @@ var item_scenes := {
 	"Stoplight": preload("res://Scenes/Items/stoplight.tscn")
 	}
 var card_mats := [
-	preload("res://Graphics/Items/Card/Black Spades Texture/Card_Black Spades_BaseColor.png"),
-	preload("res://Graphics/Items/Card/Red Diamond Texture/Card_Red Diamond_BaseColor.png"),
-	preload("res://Graphics/Items/Card/Red Hearts Texture/Card_Red Hearts_BaseColor.png")]
+	preload("res://Graphics/Items/Card/Card_Black Spades_BaseColor.png"),
+	preload("res://Graphics/Items/Card/Card_Red Diamond_BaseColor.png"),
+	preload("res://Graphics/Items/Card/Card_Red Hearts_BaseColor.png")]
 var chip_colors := {
 	#rim1, rim2, body
 	"RB": [Color(0.8, 0.0, 0.0), Color(0.0, 0.0, 0.0), Color(0.8, 0.8, 0.8)],
@@ -152,9 +152,11 @@ func reset() -> void:
 			screen.queue_free()
 		for item in items.get_children():
 			item.queue_free()
-		track.queue_free()
+		if track:
+			track.queue_free()
 	$BetManager.clear()
 	$ShopManager.clear()
+	$FinalPlacements.reset()
 	placements = range(num_racers)
 	racer_data = {}
 	racing = false
@@ -396,6 +398,7 @@ func _on_exit_pressed() -> void:
 	racing = false
 	playing = false
 	
+	$FinalPlacements.reset()
 	$Placements.visible = false
 	$Tabs.visible = true
 	$Tabs.current_tab = 0
@@ -432,9 +435,13 @@ func finish_race() -> void:
 	
 	await get_tree().create_timer(5.0).timeout
 	$Placements.visible = false
-	for screen in screens.get_children():
-		screen.get_node("Screen/Spectator").hide()
-	$ShopManager.do_shops(racers)
+	
+	if race_num == 1:
+		game_end()
+	else:
+		for screen in screens.get_children():
+			screen.get_node("Screen/Spectator").hide()
+		$ShopManager.do_shops(racers)
 
 func restart_race():
 	finished = 0
@@ -448,3 +455,36 @@ func restart_race():
 	is_set = false
 	
 	select_track(track_name)
+
+func game_end():
+	$FinalPlacements.screen.add_child(track.get_node("WorldEnvironment").duplicate())
+	$FinalPlacements.screen.add_child(track.get_node("DirectionalLight3D").duplicate())	
+	track.queue_free()
+	$BetManager.clear()
+	
+	for screen in screens.get_children():
+		screen.queue_free()
+	
+	racers = $Racers.get_children()
+	for racer in racers:
+		racer_data[racer.name] = {
+			"placement": racer.placement,
+			"money": racer.money,
+			"color": racer.color,
+			"mesh": racer.mesh,
+			"upgrades": racer.upgrades,
+			}
+		racer.queue_free()
+	racers = []
+	
+	var end_placements := []
+	var temp = []
+	for racer in total_points:
+		temp.append([total_points[racer], racer])
+	temp.sort()
+	temp.reverse()
+	
+	for item in temp:
+		end_placements.append([item[1], item[0]])
+	
+	$FinalPlacements.set_placements(end_placements)

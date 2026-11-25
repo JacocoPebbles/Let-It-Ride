@@ -1,0 +1,16 @@
+[gd_resource type="SphereMesh" format=3 uid="uid://du28s2wwwsuuc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1di2g"]
+resource_name = "Light"
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0.85000014, 1, 0.39215687)
+emission_enabled = true
+emission = Color(0, 0.85230017, 1, 1)
+
+[resource]
+material = SubResource("StandardMaterial3D_1di2g")
+radius = 0.15
+height = 0.3
+radial_segments = 4
+rings = 3

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cem1xkrylld3k"]
+
+[ext_resource type="Shader" uid="uid://bttdivkh43267" path="res://Shaders/lineart.gdshader" id="1_qkh8s"]
+[ext_resource type="ArrayMesh" uid="uid://cilxocxc6t3w8" path="res://Graphics/Tracks/Track1/House2V3.tres" id="2_qiaho"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_28pie"]
+render_priority = 0
+shader = ExtResource("1_qkh8s")
+shader_parameter/step_count = 3
+shader_parameter/thickness = 3.0000000298024
+shader_parameter/edge_color = Color(0, 0, 0, 1)
+shader_parameter/fade_start = 1000.0
+shader_parameter/fade_length = 100.0000014752188
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0fro7"]
+points = PackedVector3Array(0.14564927, -0.0012464909, -0.2386, -0.23259625, 0.002638491, -0.023461176, -0.16607721, 0.4860681, -0.25691, -0.16607721, 0.4860681, 0.25691, 0.14564927, -0.0012464909, 0.2386, 0.2261863, 0.48501635, -0.21569796, 0.2261863, 0.48501635, 0.21569796, -0.2132601, -0.0024250133, 0.19979303, -0.15651944, -0.0010371815, -0.2384505, -0.25180274, 0.48367685, 0.015879476, 0.23209688, -0.00014608457, 0.02371716, -0.22806798, 0.48380738, -0.21461892, -0.09977481, 0.5049846, -0.1258423, 0.21599732, 0.00017397023, -0.19772376, 0.14799267, 0.4876499, -0.2586, 0.13986968, 0.4876499, 0.2586, -0.12624426, 0.06819201, 0.24949999, -0.22806798, 0.48380738, 0.21461892, 0.21599732, 0.00017397023, 0.19772376, -0.2132601, -0.0024250133, -0.19979303, 0.24287981, 0.4782929, -0.023233231, 0.049190424, 0.50315386, 0.12492694, -0.12624426, 0.06819201, -0.24949999, -0.09977481, 0.5049846, 0.1258423, -0.15651944, -0.0010371815, 0.2384505, 0.049190424, 0.50315386, -0.12492694, 0.16941135, 0.4838716, 0.25443074, -0.25180274, 0.48367685, -0.015879476, 0.16941135, 0.4838716, -0.25443074, 0.23209688, -0.00014608457, -0.02371716, -0.23259625, 0.002638491, 0.023461176, 0.24287981, 0.4782929, 0.023233231)
+
+[node name="House 2 V3" type="StaticBody3D" unique_id=1072881560]
+collision_layer = 256
+collision_mask = 0
+
+[node name="House_2_LP_V3" type="MeshInstance3D" parent="." unique_id=987470799]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, -0.3, 0)
+material_overlay = SubResource("ShaderMaterial_28pie")
+mesh = ExtResource("2_qiaho")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1329121717]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, -0.3, 0)
+shape = SubResource("ConvexPolygonShape3D_0fro7")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=400438661]
+height = 10.0
+vertices = PackedVector3Array(5, 0, 5, -5, 0, 5, -5, 0, -5, 5, 0, -5)
+affect_navigation_mesh = true
+carve_navigation_mesh = true

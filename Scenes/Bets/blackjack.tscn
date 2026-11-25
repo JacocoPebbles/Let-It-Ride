@@ -37,10 +37,12 @@ anchor_bottom = 0.55
 grow_horizontal = 0
 grow_vertical = 2
 pivot_offset = Vector2(-164, -81)
+folded = true
 title = "Blackjack"
 script = ExtResource("1_c5nhy")
 
 [node name="Blackjack" type="Panel" parent="." unique_id=78306230]
+visible = false
 layout_mode = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_b63sn")
@@ -107,7 +109,7 @@ stretch = true
 disable_3d = true
 handle_input_locally = false
 size = Vector2i(422, 138)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="End" type="Label" parent="Blackjack/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport" unique_id=1292202886]
 visible = false
