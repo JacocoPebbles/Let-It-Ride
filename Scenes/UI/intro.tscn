@@ -259,6 +259,7 @@ mass = 90.0
 
 [node name="TV" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D/TV" unique_id=2007204872]
 transform = Transform3D(-5.2453663e-07, 0, -10, 0, 10, 0, 12, 0, -4.371139e-07, 0, 0, 0)
+material_overlay = SubResource("ShaderMaterial_tkstg")
 mesh = SubResource("ArrayMesh_0ixrc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Node3D/TV" unique_id=783832082]

@@ -84,11 +84,12 @@ var item_dists := {
 	"Pack": {"mu": 0.75, "sigma": 0.2, "num": 20},
 	"Keg": {"mu": 1.0, "sigma": 0.1, "num": 10},
 	"Card": {"mu": 0.4, "sigma": 0.1, "num": 30},
-	"Phone": {"mu": 0.8, "sigma": 0.15, "num":15},
+	"Phone": {"mu": 0.8, "sigma": 0.15, "num": 15},
 	"Slots": {"mu": 0.0, "sigma": 0.1, "num": 40},
 	"Chips": {"mu": 0.25, "sigma": 0.3, "num": 30},
 	"Dice": {"mu": 0.4, "sigma": 0.3, "num": 30},
 	"Stoplight": {"mu": 1.0, "sigma": 0.1, "num": 1},
+	"Virus": {"mu": 0.7, "sigma": 0.15, "num": 2},
 	}
 var item_probs := {}
 var item_data := {
@@ -101,13 +102,15 @@ var item_data := {
 	"Chips": {"spawns": true, "uses": 3, "time": -1.0},
 	"Dice": {"spawns": true, "uses": 1, "time": -1.0},
 	"Stoplight": {"spawns": true, "uses": 1, "time": -1.0},
+	"Virus": {"spawns": true, "uses": 1, "time": -1.0},
 	}
 var item_scenes := {
 	"Card": preload("res://Scenes/Items/card.tscn"),
 	"ChipThrown": preload("res://Scenes/Items/poker_chip.tscn"),
 	"ChipTower": preload("res://Scenes/Items/chip_tower.tscn"),
 	"Dice": preload("res://Scenes/Items/dice.tscn"),
-	"Stoplight": preload("res://Scenes/Items/stoplight.tscn")
+	"Stoplight": preload("res://Scenes/Items/stoplight.tscn"),
+	"Virus": preload("res://Scenes/Items/virus.tscn"),
 	}
 var card_mats := [
 	preload("res://Graphics/Items/Card/Card_Black Spades_BaseColor.png"),
@@ -436,7 +439,7 @@ func finish_race() -> void:
 	await get_tree().create_timer(5.0).timeout
 	$Placements.visible = false
 	
-	if race_num == 1:
+	if race_num == 5:
 		game_end()
 	else:
 		for screen in screens.get_children():

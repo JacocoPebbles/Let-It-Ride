@@ -211,7 +211,7 @@ func check_items() -> void:
 		shortcut = true
 	elif items[0] == "Card" or items[0] == "Chips" or items[0] == "Chips" or items[0] == "Dice":
 		attacking = true
-	elif items[0] == "Phone" or items[0] == "Slots" or items[0] == "Stoplight":
+	elif items[0] == "Phone" or items[0] == "Slots" or items[0] == "Stoplight" or items[0] == "Virus":
 		defending = true
 
 func handle_items() -> void:

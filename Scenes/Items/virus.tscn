@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d4b8xxnj8vdc2"]
+
+[ext_resource type="Script" uid="uid://ci6dffhusl7cj" path="res://Scenes/Items/virus.gd" id="1_bkxht"]
+
+[node name="Virus" type="Control" unique_id=30616360]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_bkxht")

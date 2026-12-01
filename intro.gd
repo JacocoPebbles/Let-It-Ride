@@ -11,6 +11,7 @@ func _ready() -> void:
 	var display := main.get_node("Tabs/TitleScreen/SubViewportContainer/SubViewport") 
 	display_mesh.mesh.material.albedo_texture.viewport_path = display.get_path()
 	arm.spring_length = 1.0
+	car.max_speed = 60.0
 
 func _physics_process(delta: float) -> void:
 	var dis: float = arm.spring_length
@@ -30,14 +31,14 @@ func _physics_process(delta: float) -> void:
 			var direction = -collision.get_normal()
 			direction = direction.normalized()
 			var collision_point = collision.get_position() - collider.global_position
-			collider.apply_impulse(direction * car.speed * 200.0, collision_point)
+			collider.apply_impulse(direction * car.speed * 100.0, collision_point)
 	set_screen_cutoff()
 
 
 func set_screen_cutoff() -> void:
-	var cut: float = (-car.position.z - 2.0) / 8.0
-	if cut < 0.0:
-		return
+	var cut: float = (-car.position.z - 16.0) / 8.0
+	if cut < -0.01:
+		container.anchor_left = 0.0
 	cut = clampf(cut, 0.0, 1.0)
 	container.anchor_left = cut
 	if cut >= 1.0:

@@ -1,0 +1,15 @@
+
+Outline Shader:
+	https://godotshaders.com/shader/thick-outline-post-process-shader/
+
+CRT / VHS Shader:
+	https://godotshaders.com/shader/test-crt-vcr/
+
+Placeholder Playing Cards:
+	https://commons.wikimedia.org/wiki/File:Svg-cards-2.0.svg
+
+Error Icon:
+	https://commons.wikimedia.org/wiki/File:Crystal_error.svg
+
+Error Popup Ref:
+	https://commons.wikimedia.org/wiki/File:ERROR_7-ZIP,_Operation_not_supported_(Windows_2000).png

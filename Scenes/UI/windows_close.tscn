@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b1lxv0pe2o6fi"]
+
+[ext_resource type="Texture2D" uid="uid://c47ae0k46vip1" path="res://Graphics/Other/Close Button.png" id="1_5u0ee"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5u0ee"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvx2l"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.39215687)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_54qmd"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.19607843)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w17g6"]
+bg_color = Color(0, 0, 0.49803922, 1)
+
+[node name="WindowsClose" type="NinePatchRect" unique_id=1543490527]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_5u0ee")
+region_rect = Rect2(0, 0, 64, 56)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Button" type="Button" parent="." unique_id=335071588]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5u0ee")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uvx2l")
+theme_override_styles/hover = SubResource("StyleBoxFlat_54qmd")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_w17g6")

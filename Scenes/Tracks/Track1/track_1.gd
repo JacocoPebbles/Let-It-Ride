@@ -10,7 +10,6 @@ var min_d := 260
 var max_d := 2000
 
 func _ready() -> void:
-	laps = 1
 	ai_recover = [1, 2, 3, 4, 6, 6, 8, 9, 10, 12, 12, 14, 14, 15]
 	super()
 	var bg_build = MultiMesh.new()

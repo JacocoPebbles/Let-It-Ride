@@ -573,6 +573,20 @@ func use_item(item_name: String) -> void:
 			item.start()
 			i += 1
 	
+	elif item_name == "Virus":
+		for racer in main.racers:
+			if racer == self:
+				continue
+			
+			if not racer.screen:
+				continue
+			
+			var item = main.item_scenes["Virus"].instantiate()
+			item.racer = racer
+			racer.screen.add_child(item)
+			item.screen_size = racer.screen.size
+			item.pop_up(randi_range(3, 5))
+	
 	elif main.item_data[item_name]["spawns"]:
 		var dir
 		if is_ai:

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://co06j6k8hhgjn"]
+
+[ext_resource type="Texture2D" uid="uid://82neqwesvkaw" path="res://Graphics/Other/Windows Error.png" id="1_ijx5q"]
+
+[node name="WindowsError" type="NinePatchRect" unique_id=609674134]
+anchors_preset = -1
+offset_right = 160.0
+offset_bottom = 248.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ijx5q")
+region_rect = Rect2(0, 0, 248, 336)
+patch_margin_left = 80
+patch_margin_top = 168
+patch_margin_right = 80
+patch_margin_bottom = 80
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
