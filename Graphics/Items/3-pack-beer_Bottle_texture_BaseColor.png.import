@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj6lask0guamg"
-path.s3tc="res://.godot/imported/3-pack-beer_Bottle_texture_BaseColor.png-04d8dbfbd0f17b7d158df6a684286fc8.s3tc.ctex"
+path.s3tc="res://.godot/imported/3-pack-beer_Bottle_texture_BaseColor.png-30317f2bec7e9eb3b3538ec16d729540.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Graphics(temp)/Items(temp)/3-pack-beer/3-pack-beer_Bottle_texture_BaseColor.png"
-dest_files=["res://.godot/imported/3-pack-beer_Bottle_texture_BaseColor.png-04d8dbfbd0f17b7d158df6a684286fc8.s3tc.ctex"]
+source_file="res://Graphics/Items/3-pack-beer_Bottle_texture_BaseColor.png"
+dest_files=["res://.godot/imported/3-pack-beer_Bottle_texture_BaseColor.png-30317f2bec7e9eb3b3538ec16d729540.s3tc.ctex"]
 
 [params]
 

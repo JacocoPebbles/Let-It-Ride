@@ -1,6 +1,6 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://bl0uqbwgtng7b"]
 
-[ext_resource type="Texture2D" uid="uid://dj4uaiaoylcpw" path="res://Graphics(temp)/Tracks(temp)/Track 1/Fountain/Fountain_1001_BaseColor.png" id="1_180vf"]
+[ext_resource type="Texture2D" path="res://Graphics(temp)/Tracks(temp)/Track 1/Fountain/Fountain_1001_BaseColor.png" id="1_180vf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yri3v"]
 resource_name = "1001"

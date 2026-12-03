@@ -1,6 +1,6 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://c7ognxma6jx5m"]
 
-[ext_resource type="Texture2D" uid="uid://tq4w7l6rlmar" path="res://Graphics(temp)/Tracks(temp)/Track 1/Streetlight_Park/Streetlight_Park_1001_BaseColor.png" id="1_mtqqi"]
+[ext_resource type="Texture2D" path="res://Graphics(temp)/Tracks(temp)/Track 1/Streetlight_Park/Streetlight_Park_1001_BaseColor.png" id="1_mtqqi"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m1xvy"]
 resource_name = "1001"

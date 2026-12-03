@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://cqkjdo85e58f7"]
 
 [ext_resource type="Script" uid="uid://0y16vsmu81hn" path="res://Scenes/UI/final_placements.gd" id="1_s7a60"]
+[ext_resource type="ArrayMesh" uid="uid://d0yv8kmjwyf04" path="res://Graphics/Other/Coin.tres" id="2_012ry"]
 
-[sub_resource type="World3D" id="World3D_s7a60"]
+[sub_resource type="World3D" id="World3D_j6jrr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dfara"]
 albedo_color = Color(0.7, 0.7, 0.7, 1)
@@ -48,6 +49,38 @@ albedo_color = Color(0.3, 0.3, 0.3, 1)
 material = SubResource("StandardMaterial3D_j6jrr")
 size = Vector2(500, 500)
 
+[sub_resource type="World3D" id="World3D_dfara"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_012ry"]
+sky_top_color = Color(0.7, 0.855, 1, 1)
+sky_horizon_color = Color(1.062839, 1.0938389, 1.121089, 1)
+ground_horizon_color = Color(1.062839, 1.0938389, 1.121089, 1)
+sun_angle_max = 55.43
+energy_multiplier = 0.0
+
+[sub_resource type="Sky" id="Sky_82qo7"]
+sky_material = SubResource("ProceduralSkyMaterial_012ry")
+
+[sub_resource type="Environment" id="Environment_ajmmx"]
+background_mode = 2
+sky = SubResource("Sky_82qo7")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.05
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_o3sw5"]
+emission_shape = 3
+emission_box_extents = Vector3(5, 0.5, 0.5)
+angle_min = -179.99998
+angle_max = 180.00002
+use_rotation_3d = true
+rotation_3d_min = Vector3(-180, -180, -180)
+rotation_3d_max = Vector3(180, 180, 180)
+gravity = Vector3(0, -4, 0)
+scale_min = 2.0
+scale_max = 2.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dfara"]
 bg_color = Color(0.1, 0.1, 0.1, 0.5882353)
 corner_radius_top_left = 20
@@ -73,7 +106,7 @@ stretch = true
 
 [node name="Screen" type="SubViewport" parent="SubViewportContainer" unique_id=530515331]
 own_world_3d = true
-world_3d = SubResource("World3D_s7a60")
+world_3d = SubResource("World3D_j6jrr")
 handle_input_locally = false
 size = Vector2i(1152, 648)
 render_target_update_mode = 0
@@ -118,6 +151,41 @@ mesh = SubResource("PlaneMesh_dfara")
 [node name="Camera3D" type="Camera3D" parent="SubViewportContainer/Screen" unique_id=1256224536]
 transform = Transform3D(-0.9396927, -0.11697772, 0.32139373, -1.0350228e-08, 0.9396927, 0.34202003, -0.34202006, 0.32139373, -0.8830223, 2, 7, -8)
 fov = 70.0
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="." unique_id=1998192023]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="Screen" type="SubViewport" parent="SubViewportContainer2" unique_id=153927484]
+own_world_3d = true
+world_3d = SubResource("World3D_dfara")
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer2/Screen" unique_id=369770730]
+environment = SubResource("Environment_ajmmx")
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer2/Screen" unique_id=927941089]
+transform = Transform3D(-0.9396927, -0.11697772, 0.32139373, -1.0350228e-08, 0.9396927, 0.34202003, -0.34202006, 0.32139373, -0.8830223, 2, 7, -8)
+fov = 70.0
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="SubViewportContainer2/Screen/Camera3D" unique_id=435955430]
+transform = Transform3D(0.99999994, -7.450581e-09, 0, -7.450581e-09, 0.99999994, 0, -2.9802322e-08, 2.9802322e-08, 0.99999994, -1.1920929e-07, 1.9999998, -2)
+amount = 512
+lifetime = 4.0
+process_material = SubResource("ParticleProcessMaterial_o3sw5")
+draw_pass_1 = ExtResource("2_012ry")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer2/Screen" unique_id=1386738602]
+transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 0, 0, 0)
 
 [node name="Placements" type="Control" parent="." unique_id=2006733632]
 visible = false

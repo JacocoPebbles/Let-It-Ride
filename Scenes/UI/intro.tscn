@@ -1,9 +1,11 @@
 [gd_scene format=4 uid="uid://d4lgds511yf8f"]
 
-[ext_resource type="Script" uid="uid://cn0r5axxijt4u" path="res://intro.gd" id="1_872mi"]
+[ext_resource type="Script" uid="uid://cn0r5axxijt4u" path="res://Scenes/UI/intro.gd" id="1_872mi"]
 [ext_resource type="PackedScene" uid="uid://7eemypta0ysi" path="res://Scenes/Car/car.tscn" id="2_0dwg6"]
 [ext_resource type="Shader" uid="uid://bttdivkh43267" path="res://Shaders/lineart.gdshader" id="3_mgno7"]
 [ext_resource type="Shader" uid="uid://dj8sexdjshdxh" path="res://Shaders/crt.gdshader" id="4_0dwg6"]
+
+[sub_resource type="World3D" id="World3D_j6lap"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_872mi"]
 sky_top_color = Color(0.7, 0.855, 1, 1)
@@ -199,7 +201,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 script = ExtResource("1_872mi")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=112967203]
@@ -213,6 +214,8 @@ mouse_filter = 2
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=392380427]
+own_world_3d = true
+world_3d = SubResource("World3D_j6lap")
 handle_input_locally = false
 size = Vector2i(1152, 648)
 render_target_update_mode = 4

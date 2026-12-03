@@ -18,6 +18,7 @@ var player_hand := []
 var dealer_value := 0
 var player_value := 0
 var playing := false
+var investment := 0
 
 const card_start := Vector2(100.0, 145.0)
 const card_gap := Vector2(40.0, 0.0)
@@ -62,8 +63,8 @@ func update_labels() -> void:
 		count += 1
 		if count != 1:
 			dealer_cards_label.text += ", "
-		
 		if count == len(dealer_hand) and playing:
+			
 			dealer_cards_label.text += "?"
 		else:
 			dealer_cards_label.text += card_labels[item % 13]
@@ -101,15 +102,19 @@ func draw_player_card() -> void:
 func deal_dealer():
 	for i in range(2):
 		dealer_hand.append(draw_card())
-	dealer_value = get_value(dealer_hand)
+	dealer_value = get_value(dealer_hand, true)
 	update_labels()
 
-func get_value(hand: Array) -> int:
+func get_value(hand: Array, hide_last := false) -> int:
 	var nums = hand.map(func m(n) -> int: return n % 13)
 	var num_ace = nums.count(0)
 	
+	var i := 1
 	var total := 0
 	for num in nums:
+		if i == len(nums) and hide_last:
+			break
+		i += 1
 		if num >= 10:
 			total += 10
 		elif num == 0:
@@ -128,6 +133,7 @@ func _on_hit_pressed(override := false) -> void:
 		if spinbox.value > racer.money:
 			return
 		playing = true
+		investment = spinbox.value
 		racer.money -= spinbox.value
 		spinbox.editable = false
 		deal_dealer()
@@ -161,6 +167,7 @@ func update_gamestate(override := false) -> void:
 	if player_value >= 21 or override:
 		buttons_usable(false)
 		player_value = get_value(player_hand)
+		dealer_value = get_value(dealer_hand)
 		update_labels()
 		await wait(0.5)
 		
@@ -208,7 +215,8 @@ func payout(result: String, blackjack := false) -> void:
 	if result == "loss":
 		return
 	
-	var val = spinbox.value
+	var val = investment
+	investment = 0
 	if result == "tie":
 		pass
 	elif blackjack:

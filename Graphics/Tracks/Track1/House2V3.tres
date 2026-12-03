@@ -1,6 +1,6 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://cilxocxc6t3w8"]
 
-[ext_resource type="Texture2D" uid="uid://bm2grcvcpdcqy" path="res://Graphics(temp)/Tracks(temp)/Track 1/House_2_LP_v3/House_2_LP_V3_1001_BaseColor.png" id="1_so66t"]
+[ext_resource type="Texture2D" path="res://Graphics(temp)/Tracks(temp)/Track 1/House_2_LP_v3/House_2_LP_V3_1001_BaseColor.png" id="1_so66t"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_banmk"]
 albedo_texture = ExtResource("1_so66t")

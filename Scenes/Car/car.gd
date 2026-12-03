@@ -575,10 +575,11 @@ func use_item(item_name: String) -> void:
 	
 	elif item_name == "Virus":
 		for racer in main.racers:
-			if racer == self:
+			if racer == self or racer.finished:
 				continue
 			
-			if not racer.screen:
+			if racer.is_ai:
+				racer.virused = true
 				continue
 			
 			var item = main.item_scenes["Virus"].instantiate()

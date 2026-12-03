@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bm2v0rr1atxqa"
-path.s3tc="res://.godot/imported/Dice_1001_BaseColor.png-f4024e552e0d3e3773cf32049e6a0900.s3tc.ctex"
+uid="uid://djtyk7c8hhg6"
+path.s3tc="res://.godot/imported/Item_Box_Box_BaseColor.png-ad2ee19f3f59e5d799fb7ad9b5ec8b35.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Graphics(temp)/Items(temp)/Dice/Dice_1001_BaseColor.png"
-dest_files=["res://.godot/imported/Dice_1001_BaseColor.png-f4024e552e0d3e3773cf32049e6a0900.s3tc.ctex"]
+source_file="res://Graphics/Items/Item_Box_Box_BaseColor.png"
+dest_files=["res://.godot/imported/Item_Box_Box_BaseColor.png-ad2ee19f3f59e5d799fb7ad9b5ec8b35.s3tc.ctex"]
 
 [params]
 

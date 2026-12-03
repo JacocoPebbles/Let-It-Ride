@@ -29,7 +29,8 @@ func pop_up(num: int) -> void:
 			p.position.x = randf() * s.x
 			p.position.y = randf() * s.y
 			for pos in positions:
-				if pos.distance_to(p.position) < 50.0:
+				if pos.distance_to(p.position) < 75.0:
 					flag = true
 					break
 		positions.append(p.position)
+		await get_tree().create_timer(randf() / 5.0).timeout

@@ -4,7 +4,7 @@
 [ext_resource type="Material" uid="uid://cfx6b34q0bout" path="res://Shaders/lineart_material.tres" id="2_ts3sh"]
 [ext_resource type="Shader" uid="uid://bttdivkh43267" path="res://Shaders/lineart.gdshader" id="3_afscr"]
 [ext_resource type="ArrayMesh" uid="uid://3dxs8gk5iuwd" path="res://Graphics/Car/CarMeshBasic.tres" id="3_nkh8f"]
-[ext_resource type="Texture2D" uid="uid://dj6lask0guamg" path="res://Graphics(temp)/Items(temp)/3-pack-beer/3-pack-beer_Bottle_texture_BaseColor.png" id="3_ts3sh"]
+[ext_resource type="Texture2D" uid="uid://dj6lask0guamg" path="res://Graphics/Items/3-pack-beer_Bottle_texture_BaseColor.png" id="3_ts3sh"]
 [ext_resource type="ArrayMesh" uid="uid://bo4vime5ntjal" path="res://Graphics/Car/Wheel.tres" id="4_imavk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y6gko"]

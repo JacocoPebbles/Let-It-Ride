@@ -31,6 +31,12 @@ var taking_shortcut := false
 var base_d_distance := 0.0
 var attacking := false
 var defending := false
+var virused := false:
+	set(value):
+		virused = value
+		if value:
+			await get_tree().create_timer(1.0 + randf() * 2.0 - skill * 1.5).timeout
+			virused = false
 
 func _ready() -> void:
 	super()
@@ -64,9 +70,16 @@ func get_inputs() -> void:
 	
 	var steer_in
 	steer_in = sign(angle) if absf(angle) > 0.1 else 0.0
+	
+	if virused:
+		swerve = randf() * 4.0 - 2.0
+	else:
+		swerve = 0
+	
 	if absf(swerve) >= 0.2:
 		steer_input += swerve
 		steer_input = clampf(steer_input, -1.0, 1.0)
+	
 	steer_input = move_toward(steer_input, steer_in, 10.0 * delta * (1.0 + float(in_oob)))
 	
 	slowing = slowing or boosted_speed >= max_speed and absf(angle_to_next) > 0.8

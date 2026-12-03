@@ -38,6 +38,8 @@ var racer_locs = []
 var final_placements = []
 var finished := 0
 var race_num := 0
+var num_races := 5
+var starting_money := 130
 
 var total_points := {}
 var points := {}
@@ -89,7 +91,7 @@ var item_dists := {
 	"Chips": {"mu": 0.25, "sigma": 0.3, "num": 30},
 	"Dice": {"mu": 0.4, "sigma": 0.3, "num": 30},
 	"Stoplight": {"mu": 1.0, "sigma": 0.1, "num": 1},
-	"Virus": {"mu": 0.7, "sigma": 0.15, "num": 2},
+	"Virus": {"mu": 0.6, "sigma": 0.15, "num": 5},
 	}
 var item_probs := {}
 var item_data := {
@@ -257,7 +259,7 @@ func create_racers() -> void:
 			placements.shuffle()
 			racer.placement = placements[0]
 			
-			racer.money += 10
+			racer.money += starting_money
 			placements.remove_at(0)
 			if racer.is_ai:
 				racer.skill = randf_range(sk_r[0], sk_r[1])
@@ -439,7 +441,7 @@ func finish_race() -> void:
 	await get_tree().create_timer(5.0).timeout
 	$Placements.visible = false
 	
-	if race_num == 5:
+	if race_num == num_races:
 		game_end()
 	else:
 		for screen in screens.get_children():

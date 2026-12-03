@@ -1,6 +1,6 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://b6s8ibgtc2w6e"]
 
-[ext_resource type="Texture2D" uid="uid://bvei43bbjg7mf" path="res://Graphics(temp)/Tracks(temp)/Track 1/Tree_2/Tree_2_DefaultMaterial_BaseColor.1001.png" id="1_nmj1a"]
+[ext_resource type="Texture2D" path="res://Graphics(temp)/Tracks(temp)/Track 1/Tree_2/Tree_2_DefaultMaterial_BaseColor.1001.png" id="1_nmj1a"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lhjhc"]
 resource_name = "DefaultMaterial"

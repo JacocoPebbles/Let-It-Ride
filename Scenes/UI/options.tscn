@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bkc3hqh2me6x5"]
 
 [ext_resource type="Script" uid="uid://dihmtdwioeem6" path="res://Scenes/UI/options.gd" id="1_sncl2"]
+[ext_resource type="PackedScene" uid="uid://co06j6k8hhgjn" path="res://Scenes/UI/windows_error.tscn" id="2_j6lap"]
+[ext_resource type="PackedScene" uid="uid://b1lxv0pe2o6fi" path="res://Scenes/UI/windows_close.tscn" id="3_35y0k"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dfara"]
 font_size = 32
@@ -16,11 +18,25 @@ base_scale = 4.0
 [sub_resource type="DPITexture" id="DPITexture_j6lap"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#1a1a1a\" fill-opacity=\".5\" rx=\"2.333\"/></svg>
 "
+premult_alpha = true
 base_scale = 4.0
 
 [sub_resource type="Theme" id="Theme_dfara"]
 CheckBox/icons/checked = SubResource("DPITexture_jt3no")
 CheckBox/icons/unchecked = SubResource("DPITexture_j6lap")
+
+[sub_resource type="LabelSettings" id="LabelSettings_0s3wi"]
+font_size = 24
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jme0m"]
+paragraph_spacing = 20.0
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+shadow_size = 2
+shadow_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+shadow_offset = Vector2(3, 3)
 
 [node name="Options" type="Control" unique_id=1979815671]
 layout_mode = 3
@@ -97,6 +113,7 @@ rounded = true
 alignment = 1
 
 [node name="Screens" type="HBoxContainer" parent="Scroll/Box" unique_id=2055124537]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -118,7 +135,28 @@ value = 1.0
 rounded = true
 alignment = 1
 
+[node name="Controls" type="HBoxContainer" parent="Scroll/Box" unique_id=123267768]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Scroll/Box/Controls" unique_id=1124851330]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "View Controls"
+label_settings = SubResource("LabelSettings_dfara")
+vertical_alignment = 1
+
+[node name="CheckButton" type="CheckBox" parent="Scroll/Box/Controls" unique_id=1494400897]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+theme = SubResource("Theme_dfara")
+text = "     "
+alignment = 2
+
 [node name="Player" type="HBoxContainer" parent="Scroll/Box" unique_id=292498926]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -140,6 +178,7 @@ text = "     "
 alignment = 2
 
 [node name="Debug" type="HBoxContainer" parent="Scroll/Box" unique_id=1606825240]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -158,3 +197,66 @@ size_flags_stretch_ratio = 0.0
 theme = SubResource("Theme_dfara")
 text = "     "
 alignment = 2
+
+[node name="Controls" parent="." unique_id=609674134 instance=ExtResource("2_j6lap")]
+visible = false
+layout_mode = 1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="WindowsClose" parent="Controls" unique_id=1543490527 instance=ExtResource("3_35y0k")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.92
+anchor_top = 0.065
+anchor_right = 0.965
+anchor_bottom = 0.14
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="TitleLabel" type="Label" parent="Controls" unique_id=1577347561]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.05
+anchor_right = 0.9
+anchor_bottom = 0.155
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Controls"
+label_settings = SubResource("LabelSettings_0s3wi")
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Controls" unique_id=1330013588]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.2
+anchor_right = 0.95
+anchor_bottom = 0.925
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Controls/VBoxContainer" unique_id=1858834568]
+layout_mode = 2
+text = "W/S - Gas/Brake
+A/D - Turn
+E - Use Item
+Shift - Drift/Trick
+Escape - Pause
+"
+label_settings = SubResource("LabelSettings_jme0m")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Scroll/Box/Controls/CheckButton" to="." method="_on_show_controls_pressed"]
+[connection signal="pressed" from="Controls/WindowsClose/Button" to="." method="_on_close_controls_pressed"]
+
+[editable path="Controls/WindowsClose"]

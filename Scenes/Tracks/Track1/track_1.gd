@@ -1,4 +1,3 @@
-#@tool
 extends Track
 
 @onready var mm_node := $Terrain/BGBuildings
@@ -6,12 +5,14 @@ extends Track
 @onready var plane := $Terrain/Plane
 var rng = RandomNumberGenerator
 
-var min_d := 260
+var min_d := 320
 var max_d := 2000
 
 func _ready() -> void:
+	laps = 1
 	ai_recover = [1, 2, 3, 4, 6, 6, 8, 9, 10, 12, 12, 14, 14, 15]
 	super()
+	mm_node.multimesh.instance_count = 0
 	var bg_build = MultiMesh.new()
 	bg_build.instance_count = 0
 	bg_build.use_colors = true

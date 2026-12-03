@@ -20,7 +20,9 @@ func reset() -> void:
 	placements = []
 	screen.get_node("Camera3D").current = false
 	$SubViewportContainer.hide()
+	$SubViewportContainer2.hide()
 	$Placements.hide()
+	$SubViewportContainer2/Screen/Camera3D/GPUParticles3D.emitting = false
 	if screen.has_node("WorldEnvironment"):
 		screen.get_node("WorldEnvironment").queue_free()
 		screen.get_node("DirectionalLight3D").queue_free()
@@ -45,7 +47,9 @@ func set_placements(new_placements: Array) -> void:
 		car.position = platforms[i].position
 	
 	$SubViewportContainer.show()
+	$SubViewportContainer2.show()
 	$Placements.show()
+	$SubViewportContainer2/Screen/Camera3D/GPUParticles3D.emitting = true
 	screen.get_node("Camera3D").current = true
 	
 	var i = 2

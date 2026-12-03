@@ -8,6 +8,7 @@ extends Control
 @onready var difficulty := $Scroll/Box/Difficulty/OptionButton
 
 func _ready() -> void:
+	$Controls.hide()
 	for dif in main.skill_ranges.keys():
 		difficulty.add_item(dif)
 	difficulty.select(1)
@@ -20,3 +21,10 @@ func _process(_delta: float) -> void:
 	main.debug = debug.button_pressed
 	main.num_ai = main.num_racers - main.num_players 
 	main.difficulty = difficulty.get_item_text(difficulty.selected)
+
+func _on_show_controls_pressed() -> void:
+	$Controls.show()
+
+func _on_close_controls_pressed() -> void:
+	$Controls.hide()
+	$Scroll/Box/Controls/CheckButton.button_pressed = false

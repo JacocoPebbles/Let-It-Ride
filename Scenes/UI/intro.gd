@@ -14,6 +14,8 @@ func _ready() -> void:
 	car.max_speed = 60.0
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("start"):
+		queue_free()
 	var dis: float = arm.spring_length
 	arm.spring_length = move_toward(dis, 4.0, (dis - 0.5)**1.5 * delta * 0.75)
 	

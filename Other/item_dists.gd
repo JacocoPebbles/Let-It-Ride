@@ -36,6 +36,6 @@ func make_label(text: String, val := -1.0) -> Label:
 	var label = temp.duplicate()
 	if val >= 0.0:
 		label.label_settings = temp.label_settings.duplicate()
-		label.label_settings.font_color = Color.from_hsv(0.0, 0.0, ((sqrt(val) * 0.85) + 0.15))
+		label.label_settings.font_color = Color.from_hsv(0.0, 0.0, ((sqrt(val) * 0.90) + 0.10))
 	label.text = text
 	return label

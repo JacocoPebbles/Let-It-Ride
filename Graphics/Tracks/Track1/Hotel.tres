@@ -1,6 +1,6 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://duuhb32y1fead"]
 
-[ext_resource type="Texture2D" uid="uid://dp3s0bksrpyqo" path="res://Graphics(temp)/Tracks(temp)/Track 1/Hotel/Hotel_1001_BaseColor.png" id="1_y7qfs"]
+[ext_resource type="Texture2D" path="res://Graphics(temp)/Tracks(temp)/Track 1/Hotel/Hotel_1001_BaseColor.png" id="1_y7qfs"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y7qfs"]
 resource_name = "standardSurface1"
